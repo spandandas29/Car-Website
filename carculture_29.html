@@ -479,132 +479,40 @@
         </button>
       </div>
 
-      <!-- Production Mode: Firebase Email & Password Sign-In -->
-      <form id="firebaseLoginForm" class="hidden p-6 space-y-4">
+      <!-- Production Mode: Google Sign-In (Restricted to Owner Account Only) -->
+      <div id="googleLoginSection" class="hidden p-6 space-y-5">
         <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Sign in with your private <strong>CarCulture.29</strong> owner account to publish or manage photos.
+          Only the linked owner Google account can manage <strong>CarCulture.29</strong>, post photos, or update settings.
         </p>
 
-        <div>
-          <label for="firebaseEmailInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Owner Email</label>
-          <input
-            id="firebaseEmailInput"
-            type="email"
-            autocomplete="username"
-            maxlength="254"
-            required
-            placeholder="owner@example.com"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-        </div>
-
-        <div>
-          <label for="firebasePasswordInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Password</label>
-          <input
-            id="firebasePasswordInput"
-            type="password"
-            autocomplete="current-password"
-            maxlength="128"
-            required
-            placeholder="Enter password"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-        </div>
-
-        <p id="firebaseLockoutMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
-        <p id="firebaseErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
-
         <button
-          id="firebaseLoginSubmitBtn"
-          type="submit"
-          class="w-full py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+          id="googleSignInBtn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-black dark:border-white bg-white text-black dark:bg-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-semibold uppercase tracking-wider transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black dark:focus:ring-white dark:focus:ring-offset-black"
         >
-          Sign In as Owner
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.35 11.1h-9.18v2.73h5.51c-.24 1.28-.96 2.37-2.05 3.1v2.57h3.31c1.94-1.78 3.06-4.41 3.06-7.53 0-.29-.03-.58-.08-.87h-.57z"></path>
+            <path d="M12.17 21c2.77 0 5.1-.92 6.8-2.49l-3.31-2.57c-.92.62-2.1.99-3.49.99-2.68 0-4.96-1.81-5.77-4.25H2.98v2.66A10.22 10.22 0 0 0 12.17 21z"></path>
+            <path d="M6.4 12.68a6.16 6.16 0 0 1 0-3.93V6.09H2.98a10.22 10.22 0 0 0 0 9.25l3.42-2.66z"></path>
+            <path d="M12.17 4.5c1.51 0 2.86.52 3.93 1.54l2.94-2.94C17.26 1.44 14.94.43 12.17.43A10.22 10.22 0 0 0 2.98 6.09L6.4 8.75c.81-2.44 3.09-4.25 5.77-4.25z"></path>
+          </svg>
+          <span id="googleSignInBtnLabel">Continue with Google</span>
         </button>
-      </form>
 
-      <!-- Local Preview Mode: First-Time Passcode Setup -->
-      <form id="ownerSetupForm" class="hidden p-6 space-y-4">
-        <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Set a strong private passcode for local preview testing. Your passcode is hashed with PBKDF2-SHA-256. (When you add your Firebase config for GitHub Pages, this switches automatically to server-verified Email &amp; Password sign-in.)
-        </p>
+        <p id="googleAuthErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+      </div>
 
-        <div>
-          <label for="setupPasscodeInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Create Passcode</label>
-          <input
-            id="setupPasscodeInput"
-            type="password"
-            autocomplete="new-password"
-            minlength="8"
-            maxlength="128"
-            required
-            placeholder="Min 8 chars (letters + numbers)"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-          <div class="mt-2 space-y-1">
-            <div class="w-full h-1 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
-              <div id="setupStrengthBar" class="h-full w-0 bg-black dark:bg-white transition-all duration-300"></div>
-            </div>
-            <p id="setupStrengthText" class="text-[11px] text-neutral-500 dark:text-neutral-400">Use at least 8 characters with letters and numbers.</p>
-          </div>
+      <!-- Locked Fallback Notice (Never allows creating a local password) -->
+      <div id="cloudUnconfiguredSection" class="hidden p-6 space-y-3">
+        <div class="p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1">Owner Sign-In Locked</p>
+          <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+            Admin access is disabled until Firebase Google Sign-In is connected in <strong>index.html</strong>. Visitors cannot create passwords or unlock this page.
+          </p>
         </div>
+      </div>
 
-        <div>
-          <label for="setupConfirmInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Confirm Passcode</label>
-          <input
-            id="setupConfirmInput"
-            type="password"
-            autocomplete="new-password"
-            minlength="8"
-            maxlength="128"
-            required
-            placeholder="Re-enter passcode"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-        </div>
-
-        <p id="setupErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
-
-        <button
-          type="submit"
-          class="w-full py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity"
-        >
-          Set Passcode &amp; Unlock
-        </button>
-      </form>
-
-      <!-- Local Preview Mode: Passcode Sign-In -->
-      <form id="ownerLoginForm" class="hidden p-6 space-y-4">
-        <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Only the owner of <strong>CarCulture.29</strong> can publish or remove photos. Enter your private passcode to unlock posting controls.
-        </p>
-
-        <div>
-          <label for="ownerPasscodeInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Passcode</label>
-          <input
-            id="ownerPasscodeInput"
-            type="password"
-            autocomplete="current-password"
-            maxlength="128"
-            required
-            placeholder="Enter owner passcode"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-        </div>
-
-        <p id="ownerLockoutMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
-        <p id="ownerErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
-
-        <button
-          id="ownerLoginSubmitBtn"
-          type="submit"
-          class="w-full py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          Unlock Owner Mode
-        </button>
-      </form>
-
-      <!-- Owner Settings & Management (Shared by both Cloud & Local Modes) -->
+      <!-- Owner Settings & Management (Verified Google Owner Only) -->
       <div id="ownerManageSection" class="hidden p-6 space-y-5">
         <div class="flex items-center justify-between p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
           <div class="min-w-0 pr-3">
@@ -636,47 +544,6 @@
             class="w-full py-2.5 rounded-lg border border-black dark:border-white text-xs font-medium uppercase tracking-wider hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
           >
             Save Instagram Handle
-          </button>
-        </form>
-
-        <!-- Update Password / Passcode Form -->
-        <form id="changePasscodeForm" class="space-y-3">
-          <p class="text-xs uppercase tracking-wider text-neutral-500">Update Password</p>
-          <input
-            id="currentPasscodeInput"
-            type="password"
-            autocomplete="current-password"
-            maxlength="128"
-            required
-            placeholder="Current password"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-          <input
-            id="newPasscodeInput"
-            type="password"
-            autocomplete="new-password"
-            minlength="8"
-            maxlength="128"
-            required
-            placeholder="New password (min 8 chars)"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-          <input
-            id="confirmNewPasscodeInput"
-            type="password"
-            autocomplete="new-password"
-            minlength="8"
-            maxlength="128"
-            required
-            placeholder="Confirm new password"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
-          />
-          <p id="changePasscodeErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
-          <button
-            type="submit"
-            class="w-full py-2.5 rounded-lg border border-black dark:border-white text-xs font-medium uppercase tracking-wider hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
-          >
-            Save New Password
           </button>
         </form>
 
@@ -713,15 +580,15 @@
      * =========================================================================
      * 1. Replace `null` below with your Firebase Web App config object `{ ... }`
      *    so visitors worldwide see your photos in real time and ONLY your
-     *    private Firebase Email & Password account can post or delete photos.
+     *    linked Google account (Spandandas29@gmail.com) can post or delete photos.
      * 2. Your Firebase `apiKey` is designed by Google to be public in frontend
      *    code — true security is enforced server-side by your Firestore Rules
-     *    locked strictly to your Owner UID.
+     *    locked strictly to your verified Google owner email.
      * 3. Leave `DEFAULT_INSTAGRAM_HANDLE` empty ('') while your account is
      *    deactivated; you can set or pause it anytime inside Owner Settings.
      * =========================================================================
      */
-    const FIREBASE_CONFIG = null;
+    const FIREBASE_CONFIG = { apiKey: "AIzaSy...", authDomain: "your-project.firebaseapp.com", projectId: "your-project", storageBucket: "your-project.firebasestorage.app", messagingSenderId: "1234567890", appId: "1:1234567890:web:abcdef" };;
     /* Example:
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSy...",
@@ -735,15 +602,13 @@
 
     const DEFAULT_INSTAGRAM_HANDLE = '';
 
-    // Local preview storage keys (used only when FIREBASE_CONFIG is null)
-    const LOCAL_PHOTOS_KEY = 'cc29_local_photos';
-    const LOCAL_OWNER_KEY = 'cc29_local_owner';
-    const LOCAL_SOCIAL_KEY = 'cc29_local_social';
+    // Strictly allow only this verified Google account to manage CarCulture.29
+    const OWNER_EMAIL = 'spandandas29@gmail.com';
+
+    // Theme preference key (content & owner auth are strictly cloud-controlled)
     const LOCAL_THEME_KEY = 'cc29_theme';
 
     // Security & Media Constants
-    const PBKDF2_ITERATIONS = 150000;
-    const MAX_FAILED_ATTEMPTS = 5;
     const SESSION_TIMEOUT_MS = 15 * 60 * 1000;
     const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
     const MAX_IMAGE_DIM = 1400;
@@ -754,14 +619,15 @@
     let db = null;
     let authApi = null;
     let fsApi = null;
+    let googleProvider = null;
     let ownerUser = null;
+    let rejectingUnauthorized = false;
     let unsubscribePhotos = null;
     let unsubscribeSocial = null;
     let unsubscribeAuth = null;
 
     // Private application state (sealed inside module scope)
     let photos = [];
-    let ownerCredential = null; // Used in Local Preview Mode only
     let instagramHandle = '';
     let isCloudLoading = false;
     let isOwner = false;
@@ -769,10 +635,6 @@
     let uploadMode = 'file';
     let processedDataUrl = '';
     let activePhotoId = null;
-    let failedAttempts = 0;
-    let lockoutCount = 0;
-    let lockoutUntil = 0;
-    let lockoutTimerId = null;
     let inactivityTimerId = null;
     let toastTimerId = null;
     let isDarkTheme = false;
@@ -840,34 +702,17 @@
     const ownerModalTitle = document.getElementById('ownerModalTitle');
     const ownerModeBadge = document.getElementById('ownerModeBadge');
     const closeOwnerModalBtn = document.getElementById('closeOwnerModalBtn');
-    const firebaseLoginForm = document.getElementById('firebaseLoginForm');
-    const firebaseEmailInput = document.getElementById('firebaseEmailInput');
-    const firebasePasswordInput = document.getElementById('firebasePasswordInput');
-    const firebaseLockoutMsg = document.getElementById('firebaseLockoutMsg');
-    const firebaseErrorMsg = document.getElementById('firebaseErrorMsg');
-    const firebaseLoginSubmitBtn = document.getElementById('firebaseLoginSubmitBtn');
-    const ownerSetupForm = document.getElementById('ownerSetupForm');
-    const setupPasscodeInput = document.getElementById('setupPasscodeInput');
-    const setupStrengthBar = document.getElementById('setupStrengthBar');
-    const setupStrengthText = document.getElementById('setupStrengthText');
-    const setupConfirmInput = document.getElementById('setupConfirmInput');
-    const setupErrorMsg = document.getElementById('setupErrorMsg');
-    const ownerLoginForm = document.getElementById('ownerLoginForm');
-    const ownerPasscodeInput = document.getElementById('ownerPasscodeInput');
-    const ownerLockoutMsg = document.getElementById('ownerLockoutMsg');
-    const ownerErrorMsg = document.getElementById('ownerErrorMsg');
-    const ownerLoginSubmitBtn = document.getElementById('ownerLoginSubmitBtn');
+    const googleLoginSection = document.getElementById('googleLoginSection');
+    const googleSignInBtn = document.getElementById('googleSignInBtn');
+    const googleSignInBtnLabel = document.getElementById('googleSignInBtnLabel');
+    const googleAuthErrorMsg = document.getElementById('googleAuthErrorMsg');
+    const cloudUnconfiguredSection = document.getElementById('cloudUnconfiguredSection');
     const ownerManageSection = document.getElementById('ownerManageSection');
     const ownerAccountEmail = document.getElementById('ownerAccountEmail');
     const instagramSettingsForm = document.getElementById('instagramSettingsForm');
     const ownerInstagramInput = document.getElementById('ownerInstagramInput');
     const instagramStatusBadge = document.getElementById('instagramStatusBadge');
     const instagramErrorMsg = document.getElementById('instagramErrorMsg');
-    const changePasscodeForm = document.getElementById('changePasscodeForm');
-    const currentPasscodeInput = document.getElementById('currentPasscodeInput');
-    const newPasscodeInput = document.getElementById('newPasscodeInput');
-    const confirmNewPasscodeInput = document.getElementById('confirmNewPasscodeInput');
-    const changePasscodeErrorMsg = document.getElementById('changePasscodeErrorMsg');
     const ownerLogoutBtn = document.getElementById('ownerLogoutBtn');
 
     const toastEl = document.getElementById('toast');
@@ -997,85 +842,15 @@
     }
 
     // =========================================================
-    // LOCAL PASSCODE CRYPTO (PBKDF2-SHA-256 FOR LOCAL PREVIEW)
+    // GOOGLE OWNER VERIFICATION (STRICT ALLOWLIST)
     // =========================================================
-    function bytesToBase64(bytes) {
-      let binary = '';
-      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-      return btoa(binary);
-    }
-
-    function base64ToBytes(b64) {
-      const binary = atob(b64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return bytes;
-    }
-
-    function constantTimeEqual(a, b) {
-      if (a.length !== b.length) return false;
-      let diff = 0;
-      for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-      return diff === 0;
-    }
-
-    async function derivePasscodeHash(passcode, saltBytes, iterations = PBKDF2_ITERATIONS) {
-      if (!window.crypto || !window.crypto.subtle) {
-        throw new Error('Secure Web Crypto API requires HTTPS or localhost.');
-      }
-      const encoder = new TextEncoder();
-      const baseKey = await window.crypto.subtle.importKey(
-        'raw',
-        encoder.encode(passcode),
-        'PBKDF2',
-        false,
-        ['deriveBits']
-      );
-      const derivedBits = await window.crypto.subtle.deriveBits(
-        { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
-        baseKey,
-        256
-      );
-      return new Uint8Array(derivedBits);
-    }
-
-    async function createPasscodeCredential(passcode) {
-      const salt = new Uint8Array(16);
-      window.crypto.getRandomValues(salt);
-      const hash = await derivePasscodeHash(passcode, salt, PBKDF2_ITERATIONS);
-      return {
-        algo: 'PBKDF2-SHA256',
-        iterations: PBKDF2_ITERATIONS,
-        salt: bytesToBase64(salt),
-        hash: bytesToBase64(hash),
-        updatedAt: Date.now(),
-      };
-    }
-
-    async function verifyPasscode(passcode, cred) {
-      if (!cred || !cred.salt || !cred.hash) return false;
-      const salt = base64ToBytes(cred.salt);
-      const expected = base64ToBytes(cred.hash);
-      const iterations = typeof cred.iterations === 'number' ? cred.iterations : PBKDF2_ITERATIONS;
-      const actual = await derivePasscodeHash(passcode, salt, iterations);
-      return constantTimeEqual(actual, expected);
-    }
-
-    function evaluatePasscodeStrength(passcode) {
-      let score = 0;
-      if (passcode.length >= 8) score++;
-      if (passcode.length >= 12) score++;
-      if (/[a-zA-Z]/.test(passcode) && /[0-9]/.test(passcode)) score++;
-      if (/[^a-zA-Z0-9]/.test(passcode)) score++;
-      return score;
-    }
-
-    function validatePasswordStrength(passcode) {
-      if (passcode.length < 8) return 'Password must be at least 8 characters long.';
-      if (!/[a-zA-Z]/.test(passcode) || !/[0-9]/.test(passcode)) {
-        return 'Password must include both letters and numbers.';
-      }
-      return null;
+    function isAuthorizedOwnerUser(user) {
+      if (!user || user.isAnonymous || !user.email) return false;
+      const matchesEmail = user.email.trim().toLowerCase() === OWNER_EMAIL.trim().toLowerCase();
+      const usedGoogleProvider =
+        Array.isArray(user.providerData) &&
+        user.providerData.some((info) => info && info.providerId === 'google.com');
+      return matchesEmail && user.emailVerified === true && usedGoogleProvider;
     }
 
     // =========================================================
@@ -1163,36 +938,10 @@
     }
 
     // =========================================================
-    // LOCAL FALLBACK & LIVE FIREBASE CLOUD SYNC
+    // LOCAL THEME DEFAULTS & LIVE FIREBASE CLOUD SYNC
     // =========================================================
     function loadLocalState() {
-      const savedPhotos = safeStorageGet(LOCAL_PHOTOS_KEY);
-      if (Array.isArray(savedPhotos)) {
-        photos = savedPhotos
-          .filter((item) => item && typeof item.title === 'string' && validateImageUrl(item.imageUrl || ''))
-          .map((item) => ({
-            id: sanitizeText(String(item.id || generateId()), 64),
-            title: sanitizeText(item.title, 80),
-            year: sanitizeText(item.year || '', 4),
-            location: sanitizeText(item.location || '', 80),
-            note: sanitizeText(item.note || '', 400),
-            imageUrl: validateImageUrl(item.imageUrl),
-            createdAt: typeof item.createdAt === 'number' ? item.createdAt : 0,
-          }))
-          .sort((a, b) => b.createdAt - a.createdAt);
-      }
-
-      const savedOwner = safeStorageGet(LOCAL_OWNER_KEY);
-      if (savedOwner && savedOwner.salt && savedOwner.hash) {
-        ownerCredential = savedOwner;
-      }
-
-      const savedSocial = safeStorageGet(LOCAL_SOCIAL_KEY);
-      if (savedSocial && typeof savedSocial.instagramHandle === 'string') {
-        instagramHandle = sanitizeInstagramHandle(savedSocial.instagramHandle) || '';
-      } else {
-        instagramHandle = sanitizeInstagramHandle(DEFAULT_INSTAGRAM_HANDLE) || '';
-      }
+      instagramHandle = sanitizeInstagramHandle(DEFAULT_INSTAGRAM_HANDLE) || '';
     }
 
     async function initCloudSync() {
@@ -1203,8 +952,10 @@
         !FIREBASE_CONFIG.projectId
       ) {
         cloudEnabled = false;
+        isOwner = false;
+        ownerUser = null;
         isCloudLoading = false;
-        renderGallery();
+        updateOwnerUI();
         return;
       }
 
@@ -1223,18 +974,67 @@
         db = firestoreMod.getFirestore(app);
         authApi = authMod;
         fsApi = firestoreMod;
+        googleProvider = new authApi.GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: 'select_account' });
         cloudEnabled = true;
 
-        // Track authenticated Owner state from Firebase Auth
-        unsubscribeAuth = authApi.onAuthStateChanged(auth, (user) => {
-          ownerUser = user && !user.isAnonymous ? user : null;
-          isOwner = Boolean(ownerUser);
-          if (isOwner) {
-            resetInactivityTimer();
-          } else if (inactivityTimerId) {
-            clearTimeout(inactivityTimerId);
+        // Handle returning mobile redirect sign-in if popup was blocked
+        try {
+          const redirectResult = await authApi.getRedirectResult(auth);
+          if (redirectResult && redirectResult.user) {
+            if (isAuthorizedOwnerUser(redirectResult.user)) {
+              ownerUser = redirectResult.user;
+              isOwner = true;
+              resetInactivityTimer();
+              updateOwnerUI();
+              showToast('Signed in with Google');
+            } else {
+              rejectingUnauthorized = true;
+              try {
+                await authApi.signOut(auth);
+              } finally {
+                rejectingUnauthorized = false;
+              }
+              showToast('Access denied: unauthorized Google account');
+            }
           }
+        } catch (redirectErr) {
+          console.warn('Google redirect sign-in notice:', redirectErr.code || redirectErr.message);
+        }
+
+        // Enforce strict Google Owner allowlist on every auth state change
+        unsubscribeAuth = authApi.onAuthStateChanged(auth, async (user) => {
+          if (!user) {
+            ownerUser = null;
+            isOwner = false;
+            if (inactivityTimerId) clearTimeout(inactivityTimerId);
+            updateOwnerUI();
+            return;
+          }
+
+          if (isAuthorizedOwnerUser(user)) {
+            ownerUser = user;
+            isOwner = true;
+            resetInactivityTimer();
+            updateOwnerUI();
+            return;
+          }
+
+          // Immediately reject and sign out any other account
+          ownerUser = null;
+          isOwner = false;
+          if (inactivityTimerId) clearTimeout(inactivityTimerId);
           updateOwnerUI();
+          if (!rejectingUnauthorized) {
+            rejectingUnauthorized = true;
+            try {
+              await authApi.signOut(auth);
+            } catch {
+              // Ignore sign-out errors
+            } finally {
+              rejectingUnauthorized = false;
+            }
+          }
         });
 
         // Real-time subscription to public Instagram handle config
@@ -1289,10 +1089,12 @@
           }
         );
       } catch (err) {
-        console.warn('Firebase could not initialize; falling back to local mode.', err.message || err);
+        console.warn('Firebase could not initialize; owner access remains locked.', err.message || err);
         cloudEnabled = false;
+        isOwner = false;
+        ownerUser = null;
         isCloudLoading = false;
-        renderGallery();
+        updateOwnerUI();
       }
     }
 
@@ -1410,7 +1212,7 @@
 
     async function handleSaveInstagram(e) {
       e.preventDefault();
-      if (!isOwner) return;
+      if (!isOwner || !cloudEnabled || !db || !fsApi || !isAuthorizedOwnerUser(ownerUser)) return;
       instagramErrorMsg.classList.add('hidden');
 
       const rawValue = ownerInstagramInput.value.trim();
@@ -1424,15 +1226,11 @@
 
       const nextHandle = cleaned || '';
       try {
-        if (cloudEnabled && db && fsApi) {
-          const socialRef = fsApi.doc(db, 'site_config', 'social');
-          await fsApi.setDoc(socialRef, {
-            instagramHandle: nextHandle,
-            updatedAt: Date.now(),
-          });
-        } else {
-          safeStorageSet(LOCAL_SOCIAL_KEY, { instagramHandle: nextHandle, updatedAt: Date.now() });
-        }
+        const socialRef = fsApi.doc(db, 'site_config', 'social');
+        await fsApi.setDoc(socialRef, {
+          instagramHandle: nextHandle,
+          updatedAt: Date.now(),
+        });
         instagramHandle = nextHandle;
         ownerInstagramInput.value = nextHandle;
         updateInstagramUI();
@@ -1440,7 +1238,7 @@
       } catch (err) {
         instagramErrorMsg.textContent =
           err && err.code === 'permission-denied'
-            ? 'Permission denied. Make sure your Owner UID is set in Firestore Rules.'
+            ? 'Permission denied by Firestore Rules. Verify your Google owner email is allowed.'
             : 'Could not save Instagram handle. Please try again.';
         instagramErrorMsg.classList.remove('hidden');
       }
@@ -1565,118 +1363,39 @@
     }
 
     function clearOwnerModalInputs() {
-      firebaseEmailInput.value = '';
-      firebasePasswordInput.value = '';
-      setupPasscodeInput.value = '';
-      setupConfirmInput.value = '';
-      ownerPasscodeInput.value = '';
-      currentPasscodeInput.value = '';
-      newPasscodeInput.value = '';
-      confirmNewPasscodeInput.value = '';
-      setupStrengthBar.style.width = '0%';
-      setupStrengthText.textContent = 'Use at least 8 characters with letters and numbers.';
-      firebaseErrorMsg.classList.add('hidden');
-      setupErrorMsg.classList.add('hidden');
-      ownerErrorMsg.classList.add('hidden');
+      googleAuthErrorMsg.textContent = '';
+      googleAuthErrorMsg.classList.add('hidden');
+      instagramErrorMsg.textContent = '';
       instagramErrorMsg.classList.add('hidden');
-      changePasscodeErrorMsg.classList.add('hidden');
-    }
-
-    function updateLockoutUI() {
-      const remainingMs = lockoutUntil - Date.now();
-      const lockoutEl = cloudEnabled ? firebaseLockoutMsg : ownerLockoutMsg;
-      const submitBtn = cloudEnabled ? firebaseLoginSubmitBtn : ownerLoginSubmitBtn;
-
-      if (remainingMs > 0) {
-        const secs = Math.ceil(remainingMs / 1000);
-        lockoutEl.textContent = `Too many failed attempts. Try again in ${secs}s.`;
-        lockoutEl.classList.remove('hidden');
-        submitBtn.disabled = true;
-        if (cloudEnabled) {
-          firebaseEmailInput.disabled = true;
-          firebasePasswordInput.disabled = true;
-        } else {
-          ownerPasscodeInput.disabled = true;
-        }
-      } else {
-        firebaseLockoutMsg.classList.add('hidden');
-        ownerLockoutMsg.classList.add('hidden');
-        firebaseLoginSubmitBtn.disabled = false;
-        ownerLoginSubmitBtn.disabled = false;
-        firebaseEmailInput.disabled = false;
-        firebasePasswordInput.disabled = false;
-        ownerPasscodeInput.disabled = false;
-        if (lockoutTimerId) {
-          clearInterval(lockoutTimerId);
-          lockoutTimerId = null;
-        }
-      }
-    }
-
-    function registerFailedAuthAttempt(errorEl, message) {
-      failedAttempts++;
-      if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
-        const cooldownSec = 30 * Math.pow(2, Math.min(lockoutCount, 4));
-        lockoutCount++;
-        failedAttempts = 0;
-        lockoutUntil = Date.now() + cooldownSec * 1000;
-        updateLockoutUI();
-        if (!lockoutTimerId) {
-          lockoutTimerId = setInterval(updateLockoutUI, 500);
-        }
-      } else {
-        const left = MAX_FAILED_ATTEMPTS - failedAttempts;
-        errorEl.textContent = `${message} (${left} attempt${left === 1 ? '' : 's'} left before cooldown)`;
-        errorEl.classList.remove('hidden');
-      }
+      googleSignInBtn.disabled = false;
+      googleSignInBtnLabel.textContent = 'Continue with Google';
     }
 
     function openOwnerModal() {
       clearOwnerModalInputs();
-      firebaseLoginForm.classList.add('hidden');
-      ownerSetupForm.classList.add('hidden');
-      ownerLoginForm.classList.add('hidden');
+      googleLoginSection.classList.add('hidden');
+      cloudUnconfiguredSection.classList.add('hidden');
       ownerManageSection.classList.add('hidden');
 
-      ownerModeBadge.textContent = cloudEnabled ? 'Live Cloud Security' : 'Local Preview Mode';
-
-      if (isOwner) {
+      if (isOwner && ownerUser && isAuthorizedOwnerUser(ownerUser)) {
+        ownerModeBadge.textContent = 'Google Account Verified';
         ownerModalTitle.textContent = 'Owner Settings';
         ownerInstagramInput.value = instagramHandle;
-        ownerAccountEmail.textContent =
-          cloudEnabled && ownerUser && ownerUser.email
-            ? `${ownerUser.email} • Auto-locks in 15 min`
-            : 'Auto-locks after 15 min of inactivity.';
+        ownerAccountEmail.textContent = `${ownerUser.email} • Auto-locks in 15 min`;
         ownerManageSection.classList.remove('hidden');
       } else if (cloudEnabled) {
+        ownerModeBadge.textContent = 'Owner Only';
         ownerModalTitle.textContent = 'Owner Sign In';
-        firebaseLoginForm.classList.remove('hidden');
-        updateLockoutUI();
-        if (lockoutUntil > Date.now() && !lockoutTimerId) {
-          lockoutTimerId = setInterval(updateLockoutUI, 500);
-        }
-      } else if (!ownerCredential) {
-        ownerModalTitle.textContent = 'Setup Local Passcode';
-        ownerSetupForm.classList.remove('hidden');
+        googleLoginSection.classList.remove('hidden');
       } else {
+        ownerModeBadge.textContent = 'Locked';
         ownerModalTitle.textContent = 'Owner Access';
-        ownerLoginForm.classList.remove('hidden');
-        updateLockoutUI();
-        if (lockoutUntil > Date.now() && !lockoutTimerId) {
-          lockoutTimerId = setInterval(updateLockoutUI, 500);
-        }
+        cloudUnconfiguredSection.classList.remove('hidden');
       }
 
       ownerModal.classList.remove('hidden');
       ownerModal.classList.add('flex');
       document.body.classList.add('overflow-hidden');
-
-      setTimeout(() => {
-        if (isOwner || lockoutUntil > Date.now()) return;
-        if (cloudEnabled) firebaseEmailInput.focus();
-        else if (!ownerCredential) setupPasscodeInput.focus();
-        else ownerPasscodeInput.focus();
-      }, 60);
     }
 
     function closeOwnerModal() {
@@ -1684,173 +1403,81 @@
       ownerModal.classList.remove('flex');
       document.body.classList.remove('overflow-hidden');
       clearOwnerModalInputs();
-      if (lockoutTimerId) {
-        clearInterval(lockoutTimerId);
-        lockoutTimerId = null;
-      }
     }
 
-    // Production Cloud Sign-In (Firebase Email & Password)
-    async function handleFirebaseLogin(e) {
-      e.preventDefault();
-      if (!cloudEnabled || !auth || !authApi) return;
-      firebaseErrorMsg.classList.add('hidden');
-
-      if (Date.now() < lockoutUntil) {
-        updateLockoutUI();
+    // Production Cloud Sign-In (Google Account Restricted to OWNER_EMAIL)
+    async function handleGoogleSignIn() {
+      if (!cloudEnabled || !auth || !authApi || !googleProvider) {
+        googleAuthErrorMsg.textContent = 'Owner sign-in is not configured yet.';
+        googleAuthErrorMsg.classList.remove('hidden');
         return;
       }
 
-      const email = sanitizeText(firebaseEmailInput.value, 254);
-      const password = firebasePasswordInput.value;
-      if (!email || !password) return;
+      googleAuthErrorMsg.classList.add('hidden');
+      googleSignInBtn.disabled = true;
+      googleSignInBtnLabel.textContent = 'Connecting...';
 
-      firebaseLoginSubmitBtn.disabled = true;
+      let redirecting = false;
       try {
-        await authApi.signInWithEmailAndPassword(auth, email, password);
-        failedAttempts = 0;
-        lockoutCount = 0;
-        lockoutUntil = 0;
-        closeOwnerModal();
-        showToast('Signed in as Owner');
-      } catch (err) {
-        firebasePasswordInput.value = '';
-        if (err && err.code === 'auth/too-many-requests') {
-          firebaseErrorMsg.textContent = 'Account temporarily locked due to too many attempts. Try again later.';
-          firebaseErrorMsg.classList.remove('hidden');
-        } else {
-          registerFailedAuthAttempt(firebaseErrorMsg, 'Invalid email or password.');
-        }
-        if (Date.now() >= lockoutUntil) {
-          firebaseLoginSubmitBtn.disabled = false;
-        }
-      }
-    }
-
-    // Local Preview Mode Setup & Login
-    async function handleOwnerSetup(e) {
-      e.preventDefault();
-      setupErrorMsg.classList.add('hidden');
-
-      const passcode = setupPasscodeInput.value;
-      const confirmPasscode = setupConfirmInput.value;
-
-      const validationErr = validatePasswordStrength(passcode);
-      if (validationErr) {
-        setupErrorMsg.textContent = validationErr;
-        setupErrorMsg.classList.remove('hidden');
-        return;
-      }
-      if (passcode !== confirmPasscode) {
-        setupErrorMsg.textContent = 'Passcodes do not match.';
-        setupErrorMsg.classList.remove('hidden');
-        return;
-      }
-
-      try {
-        const cred = await createPasscodeCredential(passcode);
-        safeStorageSet(LOCAL_OWNER_KEY, cred);
-        ownerCredential = cred;
-        isOwner = true;
-        failedAttempts = 0;
-        lockoutCount = 0;
-        lockoutUntil = 0;
-        updateOwnerUI();
-        resetInactivityTimer();
-        closeOwnerModal();
-        showToast('Owner passcode set & unlocked');
-      } catch (err) {
-        setupErrorMsg.textContent = err.message || 'Could not save passcode.';
-        setupErrorMsg.classList.remove('hidden');
-      }
-    }
-
-    async function handleOwnerLogin(e) {
-      e.preventDefault();
-      ownerErrorMsg.classList.add('hidden');
-
-      if (Date.now() < lockoutUntil) {
-        updateLockoutUI();
-        return;
-      }
-
-      const candidate = ownerPasscodeInput.value;
-      if (!candidate) return;
-
-      ownerLoginSubmitBtn.disabled = true;
-      try {
-        const ok = await verifyPasscode(candidate, ownerCredential);
-        if (ok) {
-          isOwner = true;
-          failedAttempts = 0;
-          lockoutCount = 0;
-          lockoutUntil = 0;
+        const result = await authApi.signInWithPopup(auth, googleProvider);
+        if (!isAuthorizedOwnerUser(result.user)) {
+          rejectingUnauthorized = true;
+          try {
+            await authApi.signOut(auth);
+          } catch {
+            // Ignore sign-out errors
+          } finally {
+            rejectingUnauthorized = false;
+          }
+          ownerUser = null;
+          isOwner = false;
           updateOwnerUI();
-          resetInactivityTimer();
-          closeOwnerModal();
-          showToast('Owner mode unlocked');
-        } else {
-          ownerPasscodeInput.value = '';
-          registerFailedAuthAttempt(ownerErrorMsg, 'Incorrect passcode.');
-          if (Date.now() >= lockoutUntil) {
-            ownerLoginSubmitBtn.disabled = false;
-          }
+          googleAuthErrorMsg.textContent =
+            'Access denied. Only the linked owner Google account can manage this site.';
+          googleAuthErrorMsg.classList.remove('hidden');
+          return;
         }
+
+        ownerUser = result.user;
+        isOwner = true;
+        resetInactivityTimer();
+        updateOwnerUI();
+        closeOwnerModal();
+        showToast('Signed in with Google');
       } catch (err) {
-        ownerErrorMsg.textContent = err.message || 'Verification failed.';
-        ownerErrorMsg.classList.remove('hidden');
-        ownerLoginSubmitBtn.disabled = false;
-      }
-    }
-
-    async function handleChangePasscode(e) {
-      e.preventDefault();
-      if (!isOwner) return;
-      changePasscodeErrorMsg.classList.add('hidden');
-
-      const currentVal = currentPasscodeInput.value;
-      const newVal = newPasscodeInput.value;
-      const confirmVal = confirmNewPasscodeInput.value;
-
-      const validationErr = validatePasswordStrength(newVal);
-      if (validationErr) {
-        changePasscodeErrorMsg.textContent = validationErr;
-        changePasscodeErrorMsg.classList.remove('hidden');
-        return;
-      }
-      if (newVal !== confirmVal) {
-        changePasscodeErrorMsg.textContent = 'New passwords do not match.';
-        changePasscodeErrorMsg.classList.remove('hidden');
-        return;
-      }
-
-      try {
-        if (cloudEnabled && auth && authApi && ownerUser && ownerUser.email) {
-          const credential = authApi.EmailAuthProvider.credential(ownerUser.email, currentVal);
-          await authApi.reauthenticateWithCredential(ownerUser, credential);
-          await authApi.updatePassword(ownerUser, newVal);
-        } else {
-          const verified = await verifyPasscode(currentVal, ownerCredential);
-          if (!verified) {
-            changePasscodeErrorMsg.textContent = 'Current password is incorrect.';
-            changePasscodeErrorMsg.classList.remove('hidden');
+        const code = err && err.code ? err.code : '';
+        if (code === 'auth/popup-blocked') {
+          try {
+            redirecting = true;
+            await authApi.signInWithRedirect(auth, googleProvider);
             return;
+          } catch {
+            redirecting = false;
+            googleAuthErrorMsg.textContent = 'Popup was blocked. Allow popups for this site and try again.';
+            googleAuthErrorMsg.classList.remove('hidden');
           }
-          const cred = await createPasscodeCredential(newVal);
-          safeStorageSet(LOCAL_OWNER_KEY, cred);
-          ownerCredential = cred;
+        } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+          // User closed the Google sign-in window
+        } else if (code === 'auth/unauthorized-domain') {
+          googleAuthErrorMsg.textContent =
+            'Add this website domain in Firebase Authentication → Settings → Authorized domains.';
+          googleAuthErrorMsg.classList.remove('hidden');
+        } else if (code === 'auth/operation-not-allowed') {
+          googleAuthErrorMsg.textContent =
+            'Enable Google under Firebase Authentication → Sign-in method.';
+          googleAuthErrorMsg.classList.remove('hidden');
+        } else if (code === 'auth/network-request-failed') {
+          googleAuthErrorMsg.textContent = 'Network error. Check your connection and try again.';
+          googleAuthErrorMsg.classList.remove('hidden');
+        } else {
+          googleAuthErrorMsg.textContent = 'Could not sign in with Google. Please try again.';
+          googleAuthErrorMsg.classList.remove('hidden');
         }
-
-        currentPasscodeInput.value = '';
-        newPasscodeInput.value = '';
-        confirmNewPasscodeInput.value = '';
-        showToast('Owner password updated');
-      } catch (err) {
-        changePasscodeErrorMsg.textContent =
-          err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential')
-            ? 'Current password is incorrect.'
-            : 'Could not update password. Try signing in again first.';
-        changePasscodeErrorMsg.classList.remove('hidden');
+      } finally {
+        if (!redirecting) {
+          googleSignInBtn.disabled = false;
+          googleSignInBtnLabel.textContent = 'Continue with Google';
+        }
       }
     }
 
@@ -1948,7 +1575,7 @@
 
     async function handlePostSubmit(e) {
       e.preventDefault();
-      if (!isOwner) {
+      if (!isOwner || !cloudEnabled || !db || !fsApi || !isAuthorizedOwnerUser(ownerUser)) {
         closePostModal();
         return;
       }
@@ -1994,21 +1621,15 @@
 
       postSubmitBtn.disabled = true;
       try {
-        if (cloudEnabled && db && fsApi) {
-          const photoRef = fsApi.doc(db, 'photos', newPhoto.id);
-          await fsApi.setDoc(photoRef, newPhoto);
-        } else {
-          photos = [newPhoto, ...photos];
-          safeStorageSet(LOCAL_PHOTOS_KEY, photos);
-          renderGallery();
-        }
+        const photoRef = fsApi.doc(db, 'photos', newPhoto.id);
+        await fsApi.setDoc(photoRef, newPhoto);
         closePostModal();
         setView('collection');
         showToast(`Posted ${title}`);
       } catch (err) {
         formErrorMsg.textContent =
           err && err.code === 'permission-denied'
-            ? 'Permission denied. Make sure your Owner UID is added to Firestore Rules.'
+            ? 'Permission denied by Firestore Rules. Verify your Google owner email is allowed.'
             : 'Could not publish photo. Try a smaller image or check your connection.';
         formErrorMsg.classList.remove('hidden');
         postSubmitBtn.disabled = false;
@@ -2078,18 +1699,12 @@
     }
 
     async function deleteActivePhoto() {
-      if (!isOwner || !activePhotoId) return;
+      if (!isOwner || !activePhotoId || !cloudEnabled || !db || !fsApi || !isAuthorizedOwnerUser(ownerUser)) return;
       const targetId = activePhotoId;
 
       try {
-        if (cloudEnabled && db && fsApi) {
-          const photoRef = fsApi.doc(db, 'photos', targetId);
-          await fsApi.deleteDoc(photoRef);
-        } else {
-          photos = photos.filter((p) => p.id !== targetId);
-          safeStorageSet(LOCAL_PHOTOS_KEY, photos);
-          renderGallery();
-        }
+        const photoRef = fsApi.doc(db, 'photos', targetId);
+        await fsApi.deleteDoc(photoRef);
         closeLightbox();
         showToast('Photo deleted');
       } catch (err) {
@@ -2130,26 +1745,8 @@
         if (e.target === ownerModal) closeOwnerModal();
       });
 
-      setupPasscodeInput.addEventListener('input', () => {
-        const val = setupPasscodeInput.value;
-        const score = evaluatePasscodeStrength(val);
-        const widths = ['0%', '25%', '50%', '75%', '100%'];
-        const labels = [
-          'Use at least 8 characters with letters and numbers.',
-          'Weak — add more characters and mix letters & numbers.',
-          'Fair — add numbers or make it longer.',
-          'Good — strong private passcode.',
-          'Excellent — very strong passcode.',
-        ];
-        setupStrengthBar.style.width = val ? widths[score] : '0%';
-        setupStrengthText.textContent = val ? labels[score] : labels[0];
-      });
-
-      firebaseLoginForm.addEventListener('submit', handleFirebaseLogin);
-      ownerSetupForm.addEventListener('submit', handleOwnerSetup);
-      ownerLoginForm.addEventListener('submit', handleOwnerLogin);
+      googleSignInBtn.addEventListener('click', handleGoogleSignIn);
       instagramSettingsForm.addEventListener('submit', handleSaveInstagram);
-      changePasscodeForm.addEventListener('submit', handleChangePasscode);
       ownerLogoutBtn.addEventListener('click', handleOwnerLogout);
 
       // Post Photo Modal
