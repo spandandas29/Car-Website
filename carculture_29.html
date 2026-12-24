@@ -408,7 +408,7 @@
       </button>
 
       <div class="w-full bg-neutral-100 dark:bg-neutral-950 flex items-center justify-center max-h-[70vh] overflow-hidden">
-        <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" draggable="false" class="w-full max-h-[70vh] object-contain select-none" />
+        <img id="lightboxImg" src="" alt="" draggable="false" class="w-full max-h-[70vh] object-contain select-none" />
       </div>
 
       <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-t border-neutral-200 dark:border-neutral-800">
@@ -574,20 +574,6 @@
   <!-- APPLICATION LOGIC (GITHUB PAGES + FIREBASE READY)         -->
   <!-- ========================================================= -->
   <script type="module">
-    /**
-     * =========================================================================
-     * GITHUB PAGES PUBLISHING CONFIGURATION
-     * =========================================================================
-     * 1. Replace `null` below with your Firebase Web App config object `{ ... }`
-     *    so visitors worldwide see your photos in real time and ONLY your
-     *    linked Google account (Spandandas29@gmail.com) can post or delete photos.
-     * 2. Your Firebase `apiKey` is designed by Google to be public in frontend
-     *    code — true security is enforced server-side by your Firestore Rules
-     *    locked strictly to your verified Google owner email.
-     * 3. Leave `DEFAULT_INSTAGRAM_HANDLE` empty ('') while your account is
-     *    deactivated; you can set or pause it anytime inside Owner Settings.
-     * =========================================================================
-     */
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDD_yavo4aKPtjyOz_sOykSEdpGgQGmh4c",
       authDomain: "carculture29.firebaseapp.com",
@@ -611,7 +597,7 @@
     const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
     const MAX_IMAGE_DIM = 1400;
 
-    // Cloud SDK handles (loaded dynamically only when FIREBASE_CONFIG is set)
+    // Cloud SDK handles
     let cloudEnabled = false;
     let auth = null;
     let db = null;
@@ -805,16 +791,24 @@
     }
 
     function validateImageUrl(rawUrl) {
-      const cleaned = sanitizeText(rawUrl, 2048);
-      if (!cleaned) return null;
+      if (typeof rawUrl !== 'string') return null;
+      const trimmed = rawUrl.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+      if (!trimmed) return null;
 
-      if (cleaned.startsWith('data:image/')) {
-        if (/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(cleaned)) {
-          return cleaned;
-        }
-        return null;
+      // Allow full base64 data URLs for uploaded photos (up to ~980 KB for Firestore)
+      if (trimmed.startsWith('data:image/')) {
+        if (trimmed.length > 980000) return null;
+        const commaIdx = trimmed.indexOf(',');
+        if (commaIdx === -1) return null;
+        const header = trimmed.slice(0, commaIdx + 1);
+        const payload = trimmed.slice(commaIdx + 1);
+        if (!/^data:image\/(jpeg|png|webp|gif);base64,$/.test(header)) return null;
+        if (!payload || /[^A-Za-z0-9+/=]/.test(payload)) return null;
+        return trimmed;
       }
 
+      // Limit external HTTPS image URLs to 2048 characters
+      const cleaned = sanitizeText(trimmed, 2048);
       try {
         const parsed = new URL(cleaned);
         if (parsed.protocol !== 'https:') return null;
@@ -824,6 +818,29 @@
       } catch {
         return null;
       }
+    }
+
+    function verifyExternalImageLoads(url) {
+      return new Promise((resolve) => {
+        const testImg = new Image();
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
+        const timer = setTimeout(() => finish(false), 8000);
+        testImg.referrerPolicy = 'no-referrer';
+        testImg.onload = () => {
+          clearTimeout(timer);
+          finish((testImg.naturalWidth || 0) > 0);
+        };
+        testImg.onerror = () => {
+          clearTimeout(timer);
+          finish(false);
+        };
+        testImg.src = url;
+      });
     }
 
     function generateId() {
@@ -890,6 +907,14 @@
           el.src = objectUrl;
         });
 
+        if (typeof img.decode === 'function') {
+          try {
+            await img.decode();
+          } catch {
+            // Proceed if decode() is unsupported for this format
+          }
+        }
+
         let targetW = img.naturalWidth || img.width;
         let targetH = img.naturalHeight || img.height;
         if (!targetW || !targetH) throw new Error('Invalid image dimensions.');
@@ -917,7 +942,7 @@
         // Guarantee photo fits well inside Firestore's 1 MB free-tier document limit
         let resizePass = 0;
         let currentCanvas = canvas;
-        while (dataUrl.length > 820000 && resizePass < 2) {
+        while (dataUrl.length > 750000 && resizePass < 5) {
           const nextCanvas = document.createElement('canvas');
           nextCanvas.width = Math.max(320, Math.round(currentCanvas.width * 0.72));
           nextCanvas.height = Math.max(240, Math.round(currentCanvas.height * 0.72));
@@ -1279,20 +1304,27 @@
         frame.className = 'w-full aspect-[4/3] bg-neutral-100 overflow-hidden flex items-center justify-center';
 
         const img = document.createElement('img');
-        img.src = photo.imageUrl;
         img.alt = photo.title;
-        img.loading = 'lazy';
+        const isDataImage = photo.imageUrl.startsWith('data:');
+        if (!isDataImage) {
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
+        }
         img.decoding = 'async';
-        img.referrerPolicy = 'no-referrer';
         img.draggable = false;
         img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]';
         img.addEventListener('error', () => {
           img.classList.add('hidden');
           const fallback = document.createElement('span');
-          fallback.textContent = 'Image unavailable';
-          fallback.className = 'text-xs uppercase tracking-widest text-neutral-400';
+          const isOldTruncated = isDataImage && photo.imageUrl.length <= 2050;
+          fallback.textContent =
+            isOldTruncated && isOwner
+              ? 'Old upload — click to delete & re-upload'
+              : 'Image unavailable';
+          fallback.className = 'px-4 text-center text-xs uppercase tracking-widest text-neutral-400';
           frame.appendChild(fallback);
         });
+        img.src = photo.imageUrl;
 
         const captionArea = document.createElement('div');
         captionArea.className = 'pt-5 sm:pt-6 px-2 text-center';
@@ -1314,7 +1346,7 @@
     }
 
     // =========================================================
-    // OWNER AUTHENTICATION, LOCKOUT & INACTIVITY AUTO-LOCK
+    // OWNER AUTHENTICATION & INACTIVITY AUTO-LOCK
     // =========================================================
     function updateOwnerUI() {
       if (isOwner) {
@@ -1403,7 +1435,6 @@
       clearOwnerModalInputs();
     }
 
-    // Production Cloud Sign-In (Google Account Restricted to OWNER_EMAIL)
     async function handleGoogleSignIn() {
       if (!cloudEnabled || !auth || !authApi || !googleProvider) {
         googleAuthErrorMsg.textContent = 'Owner sign-in is not configured yet.';
@@ -1605,6 +1636,14 @@
           formErrorMsg.classList.remove('hidden');
           return;
         }
+        postSubmitBtn.disabled = true;
+        const canLoad = await verifyExternalImageLoads(finalImageUrl);
+        if (!canLoad) {
+          formErrorMsg.textContent = 'That URL could not be loaded as an image. Use a direct image link (.jpg/.png/.webp) or switch to Upload File.';
+          formErrorMsg.classList.remove('hidden');
+          postSubmitBtn.disabled = false;
+          return;
+        }
       }
 
       const newPhoto = {
@@ -1642,6 +1681,11 @@
       if (!photo) return;
 
       activePhotoId = photo.id;
+      if (!photo.imageUrl.startsWith('data:')) {
+        lightboxImg.referrerPolicy = 'no-referrer';
+      } else {
+        lightboxImg.removeAttribute('referrerpolicy');
+      }
       lightboxImg.src = photo.imageUrl;
       lightboxImg.alt = photo.title;
       lightboxTitle.textContent = photo.title;
