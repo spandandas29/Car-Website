@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="CarCulture.29 — Hello guys welcome to my page dedicated to everyone who wants to explore the world of cars! I hope you like it." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Open Graph & Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CarCulture.29" />
+  <meta property="og:title" content="CarCulture.29" />
+  <meta property="og:description" content="Hello guys welcome to my page dedicated to everyone who wants to explore the world of cars! I hope you like it." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CarCulture.29" />
+  <meta name="twitter:description" content="Hello guys welcome to my page dedicated to everyone who wants to explore the world of cars! I hope you like it." />
+
+  <!-- Minimal Black & White SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='600'%3E29%3C/text%3E%3C/svg%3E" />
+
+  <title>CarCulture.29</title>
+
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Keyboard Accessibility Skip Link -->
+  <a
+    href="#mainContentAnchor"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-black focus:text-white dark:focus:bg-white dark:focus:text-black focus:text-xs focus:font-medium focus:uppercase focus:tracking-wider"
+  >
+    Skip to content
+  </a>
+
+  <!-- ========================================================= -->
+  <!-- MINIMAL STICKY HEADER                                     -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <!-- Brand Title (Returns to Welcome Page) -->
+      <button
+        id="brandHomeBtn"
+        type="button"
+        class="text-lg sm:text-xl font-light tracking-tight hover:opacity-75 transition-opacity focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white rounded-md px-1 -ml-1"
+      >
+        CarCulture<span class="font-semibold">.29</span>
+      </button>
+
+      <!-- Right Controls: Navigation, Instagram, Theme, Owner Access & Owner-Only Post -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Back to Welcome Page button (visible only while viewing collection) -->
+        <button
+          id="backToWelcomeBtn"
+          type="button"
+          class="hidden items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium uppercase tracking-wider text-neutral-500 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span class="hidden sm:inline">Welcome</span>
+        </button>
+
+        <!-- Instagram Handle Section (Ready to activate anytime) -->
+        <a
+          id="headerInstagramLink"
+          href="#instagram"
+          aria-label="Instagram (coming soon)"
+          title="Instagram — Coming soon"
+          class="inline-flex items-center gap-1.5 p-2.5 sm:px-3 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-black dark:hover:border-white transition-colors duration-200 text-xs font-medium tracking-wide focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span id="headerInstagramText" class="hidden md:inline text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Instagram</span>
+        </a>
+
+        <!-- Theme Invert Toggle (Strictly Black / White) -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Invert black and white theme"
+          title="Invert Theme"
+          class="p-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-black dark:hover:border-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3v18"></path>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+          </svg>
+        </button>
+
+        <!-- Owner Access Lock / Settings Button -->
+        <button
+          id="ownerAccessBtn"
+          type="button"
+          aria-label="Owner access"
+          title="Owner Access"
+          class="inline-flex items-center gap-1.5 p-2.5 sm:px-3 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-black dark:hover:border-white transition-colors duration-200 text-xs font-medium tracking-wide focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
+        >
+          <svg id="lockIconClosed" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <svg id="lockIconOpen" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+          </svg>
+          <span id="ownerStatusLabel" class="hidden sm:inline uppercase text-[11px] tracking-wider">Owner</span>
+        </button>
+
+        <!-- Open Upload / Post Modal Button (Strictly Owner-Only) -->
+        <button
+          id="openPostModalBtn"
+          type="button"
+          class="hidden items-center gap-2 px-4 py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs sm:text-sm font-medium tracking-wide hover:opacity-85 active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black dark:focus:ring-white dark:focus:ring-offset-black"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Post Photo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: WELCOME LANDING PAGE (ONLY VIEW SHOWN INITIALLY)  -->
+  <!-- ========================================================= -->
+  <div id="mainContentAnchor" tabindex="-1" class="outline-none"></div>
+  <section
+    id="welcomeView"
+    aria-label="Welcome to CarCulture.29"
+    class="flex-1 flex flex-col items-center justify-center px-6 py-16 sm:py-24 text-center max-w-3xl mx-auto w-full"
+  >
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-light tracking-tight leading-none mb-8">
+      CarCulture<span class="font-semibold">.29</span>
+    </h1>
+
+    <div class="w-12 h-px bg-black dark:bg-white mb-8 opacity-30"></div>
+
+    <p class="text-base sm:text-xl font-light leading-relaxed text-neutral-700 dark:text-neutral-300 max-w-xl mb-12">
+      Hello guys welcome to my page dedicated to everyone who wants to explore the world of cars! I hope you like it.
+    </p>
+
+    <!-- Interactive "Explore Collection" Toggle Switch -->
+    <button
+      id="exploreCollectionToggle"
+      type="button"
+      role="switch"
+      aria-checked="false"
+      class="group inline-flex items-center gap-4 pl-6 pr-3 py-3 rounded-full border border-black dark:border-white bg-white dark:bg-black hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-4 focus:ring-black dark:focus:ring-white dark:focus:ring-offset-black shadow-sm"
+    >
+      <span class="text-xs sm:text-sm font-medium uppercase tracking-[0.2em]">
+        Explore Collection
+      </span>
+      <span
+        class="relative inline-flex items-center w-12 h-6 rounded-full bg-neutral-200 dark:bg-neutral-800 group-hover:bg-neutral-800 dark:group-hover:bg-neutral-200 transition-colors duration-300 p-1"
+      >
+        <span
+          id="exploreToggleThumb"
+          class="w-4 h-4 rounded-full bg-black dark:bg-white group-hover:bg-white dark:group-hover:bg-black transform translate-x-0 transition-transform duration-300"
+        ></span>
+      </span>
+    </button>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: PHOTO COLLECTION PAGE                             -->
+  <!-- ========================================================= -->
+  <main id="collectionView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <section class="mb-10 sm:mb-14 border-b border-neutral-200 dark:border-neutral-800 pb-6">
+      <h2 class="text-3xl sm:text-5xl font-light tracking-tight leading-tight">
+        Collection
+      </h2>
+    </section>
+
+    <section aria-label="Car photography collection">
+      <!-- Cloud Sync Loading Indicator -->
+      <div id="galleryLoading" class="hidden py-24 flex flex-col items-center justify-center gap-3 text-neutral-500 dark:text-neutral-400">
+        <span class="w-5 h-5 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-black dark:border-t-white animate-spin"></span>
+        <p class="text-xs uppercase tracking-[0.2em]">Loading Collection</p>
+      </div>
+
+      <!-- Polaroid Photo Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden py-24 text-center border border-dashed border-neutral-300 dark:border-neutral-800 rounded-2xl">
+        <p class="text-sm uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2">Collection is empty</p>
+        <p id="emptyStateSubtitle" class="text-base text-neutral-600 dark:text-neutral-400 mb-6">Check back soon for new photos.</p>
+        <button
+          id="emptyStatePostBtn"
+          type="button"
+          class="hidden px-5 py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-sm font-medium hover:opacity-85 transition-opacity"
+        >
+          Post First Photo
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-neutral-200 dark:border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400 tracking-wide">
+      <p>&copy; <span id="currentYear"></span> CarCulture.29</p>
+      <div class="flex items-center gap-5">
+        <button id="footerOwnerBtn" type="button" class="hover:text-black dark:hover:text-white transition-colors">
+          Owner Access
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: POST NEW CAR PHOTO (OWNER ONLY)                  -->
+  <!-- ========================================================= -->
+  <div
+    id="postModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="postModalTitle"
+  >
+    <div class="relative w-full max-w-lg bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+        <h2 id="postModalTitle" class="text-sm font-semibold uppercase tracking-[0.2em]">Post New Photo</h2>
+        <button
+          id="closePostModalBtn"
+          type="button"
+          aria-label="Close modal"
+          class="p-2 rounded-lg text-neutral-500 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="postPhotoForm" class="p-6 space-y-5">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-neutral-100 dark:bg-neutral-900">
+          <button
+            type="button"
+            id="tabUploadBtn"
+            class="py-2 text-xs font-medium uppercase tracking-wider rounded-lg bg-white dark:bg-black text-black dark:text-white shadow-sm transition-all"
+          >
+            Upload File
+          </button>
+          <button
+            type="button"
+            id="tabUrlBtn"
+            class="py-2 text-xs font-medium uppercase tracking-wider rounded-lg text-neutral-500 hover:text-black dark:hover:text-white transition-all"
+          >
+            Image URL
+          </button>
+        </div>
+
+        <div id="uploadInputSection">
+          <label
+            for="photoFileInput"
+            id="dropZone"
+            class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-neutral-300 dark:border-neutral-700 rounded-xl cursor-pointer hover:border-black dark:hover:border-white transition-colors bg-neutral-50 dark:bg-neutral-950 overflow-hidden relative group"
+          >
+            <div id="uploadPlaceholder" class="flex flex-col items-center justify-center px-4 text-center">
+              <svg class="w-6 h-6 mb-2 text-neutral-400 group-hover:text-black dark:group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <p class="text-xs font-medium">Click to upload or drag &amp; drop</p>
+              <p class="text-[11px] text-neutral-500 mt-1">Original color kept • EXIF &amp; GPS metadata stripped automatically</p>
+            </div>
+            <img id="filePreviewImg" src="" alt="Preview" draggable="false" class="hidden w-full h-full object-cover" />
+            <input id="photoFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+          </label>
+        </div>
+
+        <div id="urlInputSection" class="hidden space-y-2">
+          <label for="photoUrlInput" class="block text-xs uppercase tracking-wider text-neutral-500">Secure Image URL (HTTPS Only)</label>
+          <input
+            id="photoUrlInput"
+            type="url"
+            maxlength="2048"
+            placeholder="https://example.com/car-photo.jpg"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="carTitleInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Car Name *</label>
+            <input
+              id="carTitleInput"
+              type="text"
+              required
+              maxlength="80"
+              placeholder="e.g., Porsche 911 GT3"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+            />
+          </div>
+          <div>
+            <label for="carYearInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Year</label>
+            <input
+              id="carYearInput"
+              type="text"
+              maxlength="4"
+              inputmode="numeric"
+              pattern="[0-9]{4}"
+              placeholder="1989"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="carLocationInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Location / Camera (Optional)</label>
+          <input
+            id="carLocationInput"
+            type="text"
+            maxlength="80"
+            placeholder="e.g., Tokyo • 35mm"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="carNoteInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Caption / Notes (Optional)</label>
+          <textarea
+            id="carNoteInput"
+            rows="2"
+            maxlength="400"
+            placeholder="Brief note about the car or shot..."
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors resize-none"
+          ></textarea>
+        </div>
+
+        <p id="formErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            id="cancelPostBtn"
+            class="px-4 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 text-xs font-medium uppercase tracking-wider hover:border-black dark:hover:border-white transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            id="postSubmitBtn"
+            type="submit"
+            class="px-5 py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Post Photo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: FULLSCREEN PHOTO LIGHTBOX                        -->
+  <!-- ========================================================= -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="relative w-full max-w-5xl bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-2xl my-auto">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        aria-label="Close photo view"
+        class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-black/75 text-white hover:bg-black transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="w-full bg-neutral-100 dark:bg-neutral-950 flex items-center justify-center max-h-[70vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" draggable="false" class="w-full max-h-[70vh] object-contain select-none" />
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-t border-neutral-200 dark:border-neutral-800">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+            <span id="lightboxMetaTop"></span>
+          </div>
+          <h3 id="lightboxTitle" class="text-2xl sm:text-3xl font-light tracking-tight"></h3>
+          <p id="lightboxNote" class="text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="sharePhotoBtn"
+            type="button"
+            class="px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-700 text-xs uppercase tracking-wider hover:border-black dark:hover:border-white transition-colors"
+          >
+            Copy Link
+          </button>
+
+          <div id="lightboxOwnerActions" class="hidden items-center gap-2">
+            <button
+              id="deletePhotoBtn"
+              type="button"
+              class="px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-700 text-xs uppercase tracking-wider hover:border-black dark:hover:border-white transition-colors"
+            >
+              Delete
+            </button>
+            <button
+              id="confirmDeleteBtn"
+              type="button"
+              class="hidden px-4 py-2 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity"
+            >
+              Confirm Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: OWNER ACCESS & SETTINGS                          -->
+  <!-- ========================================================= -->
+  <div
+    id="ownerModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ownerModalTitle"
+  >
+    <div class="relative w-full max-w-sm bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+        <div>
+          <h2 id="ownerModalTitle" class="text-sm font-semibold uppercase tracking-[0.2em]">Owner Access</h2>
+          <p id="ownerModeBadge" class="text-[10px] uppercase tracking-wider text-neutral-500 mt-0.5"></p>
+        </div>
+        <button
+          id="closeOwnerModalBtn"
+          type="button"
+          aria-label="Close owner modal"
+          class="p-2 rounded-lg text-neutral-500 hover:text-black dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Production Mode: Firebase Email & Password Sign-In -->
+      <form id="firebaseLoginForm" class="hidden p-6 space-y-4">
+        <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          Sign in with your private <strong>CarCulture.29</strong> owner account to publish or manage photos.
+        </p>
+
+        <div>
+          <label for="firebaseEmailInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Owner Email</label>
+          <input
+            id="firebaseEmailInput"
+            type="email"
+            autocomplete="username"
+            maxlength="254"
+            required
+            placeholder="owner@example.com"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="firebasePasswordInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Password</label>
+          <input
+            id="firebasePasswordInput"
+            type="password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+            placeholder="Enter password"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <p id="firebaseLockoutMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+        <p id="firebaseErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+
+        <button
+          id="firebaseLoginSubmitBtn"
+          type="submit"
+          class="w-full py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Sign In as Owner
+        </button>
+      </form>
+
+      <!-- Local Preview Mode: First-Time Passcode Setup -->
+      <form id="ownerSetupForm" class="hidden p-6 space-y-4">
+        <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          Set a strong private passcode for local preview testing. Your passcode is hashed with PBKDF2-SHA-256. (When you add your Firebase config for GitHub Pages, this switches automatically to server-verified Email &amp; Password sign-in.)
+        </p>
+
+        <div>
+          <label for="setupPasscodeInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Create Passcode</label>
+          <input
+            id="setupPasscodeInput"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            required
+            placeholder="Min 8 chars (letters + numbers)"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+          <div class="mt-2 space-y-1">
+            <div class="w-full h-1 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+              <div id="setupStrengthBar" class="h-full w-0 bg-black dark:bg-white transition-all duration-300"></div>
+            </div>
+            <p id="setupStrengthText" class="text-[11px] text-neutral-500 dark:text-neutral-400">Use at least 8 characters with letters and numbers.</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="setupConfirmInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Confirm Passcode</label>
+          <input
+            id="setupConfirmInput"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            required
+            placeholder="Re-enter passcode"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <p id="setupErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity"
+        >
+          Set Passcode &amp; Unlock
+        </button>
+      </form>
+
+      <!-- Local Preview Mode: Passcode Sign-In -->
+      <form id="ownerLoginForm" class="hidden p-6 space-y-4">
+        <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          Only the owner of <strong>CarCulture.29</strong> can publish or remove photos. Enter your private passcode to unlock posting controls.
+        </p>
+
+        <div>
+          <label for="ownerPasscodeInput" class="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5">Passcode</label>
+          <input
+            id="ownerPasscodeInput"
+            type="password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+            placeholder="Enter owner passcode"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+        </div>
+
+        <p id="ownerLockoutMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+        <p id="ownerErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+
+        <button
+          id="ownerLoginSubmitBtn"
+          type="submit"
+          class="w-full py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Unlock Owner Mode
+        </button>
+      </form>
+
+      <!-- Owner Settings & Management (Shared by both Cloud & Local Modes) -->
+      <div id="ownerManageSection" class="hidden p-6 space-y-5">
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <div class="min-w-0 pr-3">
+            <p class="text-xs font-semibold uppercase tracking-wider">Owner Mode Active</p>
+            <p id="ownerAccountEmail" class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5 truncate">Auto-locks after 15 min of inactivity.</p>
+          </div>
+          <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-black dark:bg-white"></span>
+        </div>
+
+        <!-- Instagram Handle Settings -->
+        <form id="instagramSettingsForm" class="space-y-3 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+          <div class="flex items-center justify-between">
+            <label for="ownerInstagramInput" class="text-xs uppercase tracking-wider text-neutral-500">Instagram Handle</label>
+            <span id="instagramStatusBadge" class="text-[10px] uppercase tracking-wider text-neutral-500">Paused</span>
+          </div>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-sm text-neutral-400 select-none">@</span>
+            <input
+              id="ownerInstagramInput"
+              type="text"
+              maxlength="30"
+              placeholder="carculture.29 (blank = paused)"
+              class="w-full pl-8 pr-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+            />
+          </div>
+          <p id="instagramErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-lg border border-black dark:border-white text-xs font-medium uppercase tracking-wider hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+          >
+            Save Instagram Handle
+          </button>
+        </form>
+
+        <!-- Update Password / Passcode Form -->
+        <form id="changePasscodeForm" class="space-y-3">
+          <p class="text-xs uppercase tracking-wider text-neutral-500">Update Password</p>
+          <input
+            id="currentPasscodeInput"
+            type="password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+            placeholder="Current password"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+          <input
+            id="newPasscodeInput"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            required
+            placeholder="New password (min 8 chars)"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+          <input
+            id="confirmNewPasscodeInput"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            required
+            placeholder="Confirm new password"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-transparent text-sm focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+          />
+          <p id="changePasscodeErrorMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border border-black dark:border-white bg-neutral-100 dark:bg-neutral-900"></p>
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-lg border border-black dark:border-white text-xs font-medium uppercase tracking-wider hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+          >
+            Save New Password
+          </button>
+        </form>
+
+        <div class="pt-2 border-t border-neutral-200 dark:border-neutral-800">
+          <button
+            id="ownerLogoutBtn"
+            type="button"
+            class="w-full py-2.5 rounded-lg bg-black text-white dark:bg-white dark:text-black text-xs font-semibold uppercase tracking-wider hover:opacity-85 transition-opacity"
+          >
+            Sign Out &amp; Lock
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-xs font-medium tracking-wider uppercase shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+  >
+    Notification
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC (GITHUB PAGES + FIREBASE READY)         -->
+  <!-- ========================================================= -->
+  <script type="module">
+    /**
+     * =========================================================================
+     * GITHUB PAGES PUBLISHING CONFIGURATION
+     * =========================================================================
+     * 1. Replace `null` below with your Firebase Web App config object `{ ... }`
+     *    so visitors worldwide see your photos in real time and ONLY your
+     *    private Firebase Email & Password account can post or delete photos.
+     * 2. Your Firebase `apiKey` is designed by Google to be public in frontend
+     *    code — true security is enforced server-side by your Firestore Rules
+     *    locked strictly to your Owner UID.
+     * 3. Leave `DEFAULT_INSTAGRAM_HANDLE` empty ('') while your account is
+     *    deactivated; you can set or pause it anytime inside Owner Settings.
+     * =========================================================================
+     */
+    const FIREBASE_CONFIG = null;
+    /* Example:
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSy...",
+      authDomain: "carculture29.firebaseapp.com",
+      projectId: "carculture29",
+      storageBucket: "carculture29.firebasestorage.app",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:abcdef123456"
+    };
+    */
+
+    const DEFAULT_INSTAGRAM_HANDLE = '';
+
+    // Local preview storage keys (used only when FIREBASE_CONFIG is null)
+    const LOCAL_PHOTOS_KEY = 'cc29_local_photos';
+    const LOCAL_OWNER_KEY = 'cc29_local_owner';
+    const LOCAL_SOCIAL_KEY = 'cc29_local_social';
+    const LOCAL_THEME_KEY = 'cc29_theme';
+
+    // Security & Media Constants
+    const PBKDF2_ITERATIONS = 150000;
+    const MAX_FAILED_ATTEMPTS = 5;
+    const SESSION_TIMEOUT_MS = 15 * 60 * 1000;
+    const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+    const MAX_IMAGE_DIM = 1400;
+
+    // Cloud SDK handles (loaded dynamically only when FIREBASE_CONFIG is set)
+    let cloudEnabled = false;
+    let auth = null;
+    let db = null;
+    let authApi = null;
+    let fsApi = null;
+    let ownerUser = null;
+    let unsubscribePhotos = null;
+    let unsubscribeSocial = null;
+    let unsubscribeAuth = null;
+
+    // Private application state (sealed inside module scope)
+    let photos = [];
+    let ownerCredential = null; // Used in Local Preview Mode only
+    let instagramHandle = '';
+    let isCloudLoading = false;
+    let isOwner = false;
+    let currentView = 'welcome';
+    let uploadMode = 'file';
+    let processedDataUrl = '';
+    let activePhotoId = null;
+    let failedAttempts = 0;
+    let lockoutCount = 0;
+    let lockoutUntil = 0;
+    let lockoutTimerId = null;
+    let inactivityTimerId = null;
+    let toastTimerId = null;
+    let isDarkTheme = false;
+
+    // DOM References
+    const brandHomeBtn = document.getElementById('brandHomeBtn');
+    const backToWelcomeBtn = document.getElementById('backToWelcomeBtn');
+    const headerInstagramLink = document.getElementById('headerInstagramLink');
+    const headerInstagramText = document.getElementById('headerInstagramText');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const ownerAccessBtn = document.getElementById('ownerAccessBtn');
+    const lockIconClosed = document.getElementById('lockIconClosed');
+    const lockIconOpen = document.getElementById('lockIconOpen');
+    const ownerStatusLabel = document.getElementById('ownerStatusLabel');
+    const openPostModalBtn = document.getElementById('openPostModalBtn');
+
+    const welcomeView = document.getElementById('welcomeView');
+    const exploreCollectionToggle = document.getElementById('exploreCollectionToggle');
+    const exploreToggleThumb = document.getElementById('exploreToggleThumb');
+
+    const collectionView = document.getElementById('collectionView');
+    const galleryLoading = document.getElementById('galleryLoading');
+    const galleryGrid = document.getElementById('galleryGrid');
+    const emptyState = document.getElementById('emptyState');
+    const emptyStateSubtitle = document.getElementById('emptyStateSubtitle');
+    const emptyStatePostBtn = document.getElementById('emptyStatePostBtn');
+    const currentYearEl = document.getElementById('currentYear');
+    const footerOwnerBtn = document.getElementById('footerOwnerBtn');
+
+    // Post Photo Modal
+    const postModal = document.getElementById('postModal');
+    const closePostModalBtn = document.getElementById('closePostModalBtn');
+    const postPhotoForm = document.getElementById('postPhotoForm');
+    const tabUploadBtn = document.getElementById('tabUploadBtn');
+    const tabUrlBtn = document.getElementById('tabUrlBtn');
+    const uploadInputSection = document.getElementById('uploadInputSection');
+    const urlInputSection = document.getElementById('urlInputSection');
+    const dropZone = document.getElementById('dropZone');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const filePreviewImg = document.getElementById('filePreviewImg');
+    const photoFileInput = document.getElementById('photoFileInput');
+    const photoUrlInput = document.getElementById('photoUrlInput');
+    const carTitleInput = document.getElementById('carTitleInput');
+    const carYearInput = document.getElementById('carYearInput');
+    const carLocationInput = document.getElementById('carLocationInput');
+    const carNoteInput = document.getElementById('carNoteInput');
+    const formErrorMsg = document.getElementById('formErrorMsg');
+    const cancelPostBtn = document.getElementById('cancelPostBtn');
+    const postSubmitBtn = document.getElementById('postSubmitBtn');
+
+    // Lightbox Modal
+    const lightboxModal = document.getElementById('lightboxModal');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxMetaTop = document.getElementById('lightboxMetaTop');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxNote = document.getElementById('lightboxNote');
+    const sharePhotoBtn = document.getElementById('sharePhotoBtn');
+    const lightboxOwnerActions = document.getElementById('lightboxOwnerActions');
+    const deletePhotoBtn = document.getElementById('deletePhotoBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+    // Owner Modal
+    const ownerModal = document.getElementById('ownerModal');
+    const ownerModalTitle = document.getElementById('ownerModalTitle');
+    const ownerModeBadge = document.getElementById('ownerModeBadge');
+    const closeOwnerModalBtn = document.getElementById('closeOwnerModalBtn');
+    const firebaseLoginForm = document.getElementById('firebaseLoginForm');
+    const firebaseEmailInput = document.getElementById('firebaseEmailInput');
+    const firebasePasswordInput = document.getElementById('firebasePasswordInput');
+    const firebaseLockoutMsg = document.getElementById('firebaseLockoutMsg');
+    const firebaseErrorMsg = document.getElementById('firebaseErrorMsg');
+    const firebaseLoginSubmitBtn = document.getElementById('firebaseLoginSubmitBtn');
+    const ownerSetupForm = document.getElementById('ownerSetupForm');
+    const setupPasscodeInput = document.getElementById('setupPasscodeInput');
+    const setupStrengthBar = document.getElementById('setupStrengthBar');
+    const setupStrengthText = document.getElementById('setupStrengthText');
+    const setupConfirmInput = document.getElementById('setupConfirmInput');
+    const setupErrorMsg = document.getElementById('setupErrorMsg');
+    const ownerLoginForm = document.getElementById('ownerLoginForm');
+    const ownerPasscodeInput = document.getElementById('ownerPasscodeInput');
+    const ownerLockoutMsg = document.getElementById('ownerLockoutMsg');
+    const ownerErrorMsg = document.getElementById('ownerErrorMsg');
+    const ownerLoginSubmitBtn = document.getElementById('ownerLoginSubmitBtn');
+    const ownerManageSection = document.getElementById('ownerManageSection');
+    const ownerAccountEmail = document.getElementById('ownerAccountEmail');
+    const instagramSettingsForm = document.getElementById('instagramSettingsForm');
+    const ownerInstagramInput = document.getElementById('ownerInstagramInput');
+    const instagramStatusBadge = document.getElementById('instagramStatusBadge');
+    const instagramErrorMsg = document.getElementById('instagramErrorMsg');
+    const changePasscodeForm = document.getElementById('changePasscodeForm');
+    const currentPasscodeInput = document.getElementById('currentPasscodeInput');
+    const newPasscodeInput = document.getElementById('newPasscodeInput');
+    const confirmNewPasscodeInput = document.getElementById('confirmNewPasscodeInput');
+    const changePasscodeErrorMsg = document.getElementById('changePasscodeErrorMsg');
+    const ownerLogoutBtn = document.getElementById('ownerLogoutBtn');
+
+    const toastEl = document.getElementById('toast');
+
+    // =========================================================
+    // SAFE STORAGE & HISTORY HELPERS (GITHUB PAGES + SANDBOX)
+    // =========================================================
+    function safeStorageGet(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore storage quota or sandbox restrictions
+      }
+    }
+
+    function safeReplaceHash(newHash) {
+      try {
+        if (
+          !window.history ||
+          typeof window.history.replaceState !== 'function' ||
+          window.location.protocol === 'about:' ||
+          window.location.protocol === 'data:' ||
+          window.location.origin === 'null'
+        ) {
+          return;
+        }
+        if (newHash) {
+          window.history.replaceState(null, '', newHash);
+        } else {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch {
+        // Ignore SecurityError inside restricted preview iframes
+      }
+    }
+
+    // =========================================================
+    // INPUT SANITIZATION & URL VALIDATION
+    // =========================================================
+    function sanitizeText(value, maxLen) {
+      if (typeof value !== 'string') return '';
+      return value
+        .replace(/[\u0000-\u001F\u007F]/g, '')
+        .trim()
+        .slice(0, maxLen);
+    }
+
+    function sanitizeInstagramHandle(raw) {
+      if (typeof raw !== 'string') return '';
+      let cleaned = raw.trim();
+      if (!cleaned) return '';
+      cleaned = cleaned
+        .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+        .replace(/^@+/, '')
+        .split(/[/?#]/)[0]
+        .trim();
+      if (!/^[a-zA-Z0-9._]{1,30}$/.test(cleaned)) return null;
+      return cleaned;
+    }
+
+    function isPrivateOrLocalHost(hostname) {
+      const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+      if (
+        h === 'localhost' ||
+        h === '0.0.0.0' ||
+        h === '::1' ||
+        h.endsWith('.local') ||
+        h.endsWith('.internal') ||
+        h.endsWith('.localhost')
+      ) {
+        return true;
+      }
+      if (/^127\./.test(h) || /^10\./.test(h) || /^192\.168\./.test(h) || /^169\.254\./.test(h)) {
+        return true;
+      }
+      const m172 = h.match(/^172\.(\d+)\./);
+      if (m172) {
+        const second = parseInt(m172[1], 10);
+        if (second >= 16 && second <= 31) return true;
+      }
+      if (/^(fc|fd|fe80)/i.test(h)) return true;
+      return false;
+    }
+
+    function validateImageUrl(rawUrl) {
+      const cleaned = sanitizeText(rawUrl, 2048);
+      if (!cleaned) return null;
+
+      if (cleaned.startsWith('data:image/')) {
+        if (/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(cleaned)) {
+          return cleaned;
+        }
+        return null;
+      }
+
+      try {
+        const parsed = new URL(cleaned);
+        if (parsed.protocol !== 'https:') return null;
+        if (parsed.username || parsed.password) return null;
+        if (isPrivateOrLocalHost(parsed.hostname)) return null;
+        return parsed.href;
+      } catch {
+        return null;
+      }
+    }
+
+    function generateId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      const bytes = new Uint8Array(12);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // =========================================================
+    // LOCAL PASSCODE CRYPTO (PBKDF2-SHA-256 FOR LOCAL PREVIEW)
+    // =========================================================
+    function bytesToBase64(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function base64ToBytes(b64) {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    function constantTimeEqual(a, b) {
+      if (a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+      return diff === 0;
+    }
+
+    async function derivePasscodeHash(passcode, saltBytes, iterations = PBKDF2_ITERATIONS) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Secure Web Crypto API requires HTTPS or localhost.');
+      }
+      const encoder = new TextEncoder();
+      const baseKey = await window.crypto.subtle.importKey(
+        'raw',
+        encoder.encode(passcode),
+        'PBKDF2',
+        false,
+        ['deriveBits']
+      );
+      const derivedBits = await window.crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+        baseKey,
+        256
+      );
+      return new Uint8Array(derivedBits);
+    }
+
+    async function createPasscodeCredential(passcode) {
+      const salt = new Uint8Array(16);
+      window.crypto.getRandomValues(salt);
+      const hash = await derivePasscodeHash(passcode, salt, PBKDF2_ITERATIONS);
+      return {
+        algo: 'PBKDF2-SHA256',
+        iterations: PBKDF2_ITERATIONS,
+        salt: bytesToBase64(salt),
+        hash: bytesToBase64(hash),
+        updatedAt: Date.now(),
+      };
+    }
+
+    async function verifyPasscode(passcode, cred) {
+      if (!cred || !cred.salt || !cred.hash) return false;
+      const salt = base64ToBytes(cred.salt);
+      const expected = base64ToBytes(cred.hash);
+      const iterations = typeof cred.iterations === 'number' ? cred.iterations : PBKDF2_ITERATIONS;
+      const actual = await derivePasscodeHash(passcode, salt, iterations);
+      return constantTimeEqual(actual, expected);
+    }
+
+    function evaluatePasscodeStrength(passcode) {
+      let score = 0;
+      if (passcode.length >= 8) score++;
+      if (passcode.length >= 12) score++;
+      if (/[a-zA-Z]/.test(passcode) && /[0-9]/.test(passcode)) score++;
+      if (/[^a-zA-Z0-9]/.test(passcode)) score++;
+      return score;
+    }
+
+    function validatePasswordStrength(passcode) {
+      if (passcode.length < 8) return 'Password must be at least 8 characters long.';
+      if (!/[a-zA-Z]/.test(passcode) || !/[0-9]/.test(passcode)) {
+        return 'Password must include both letters and numbers.';
+      }
+      return null;
+    }
+
+    // =========================================================
+    // SAFE IMAGE VALIDATION & EXIF/GPS METADATA STRIPPING
+    // =========================================================
+    async function hasValidImageMagicBytes(file) {
+      const buffer = await file.slice(0, 12).arrayBuffer();
+      const b = new Uint8Array(buffer);
+      if (b.length < 4) return false;
+      if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return true; // JPEG
+      if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return true; // PNG
+      if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38) return true; // GIF
+      if (
+        b.length >= 12 &&
+        b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 &&
+        b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50
+      ) {
+        return true; // WebP
+      }
+      return false;
+    }
+
+    async function processUploadedImage(file) {
+      if (!file) throw new Error('Please choose an image file.');
+      if (file.size > MAX_UPLOAD_BYTES) {
+        throw new Error('File exceeds the 15 MB size limit.');
+      }
+      const validSignature = await hasValidImageMagicBytes(file);
+      if (!validSignature) {
+        throw new Error('Unsupported or unsafe file. Upload JPEG, PNG, WebP, or GIF only.');
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('Could not decode image file.'));
+          el.src = objectUrl;
+        });
+
+        let targetW = img.naturalWidth || img.width;
+        let targetH = img.naturalHeight || img.height;
+        if (!targetW || !targetH) throw new Error('Invalid image dimensions.');
+
+        const scale = Math.min(1, MAX_IMAGE_DIM / Math.max(targetW, targetH));
+        targetW = Math.max(1, Math.round(targetW * scale));
+        targetH = Math.max(1, Math.round(targetH * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Image processing is not supported in this browser.');
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+        // Keeps full original shot colors while stripping EXIF & GPS metadata
+        let quality = 0.84;
+        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+
+        while (dataUrl.length > 680000 && quality > 0.45) {
+          quality -= 0.1;
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+        }
+
+        // Guarantee photo fits well inside Firestore's 1 MB free-tier document limit
+        let resizePass = 0;
+        let currentCanvas = canvas;
+        while (dataUrl.length > 820000 && resizePass < 2) {
+          const nextCanvas = document.createElement('canvas');
+          nextCanvas.width = Math.max(320, Math.round(currentCanvas.width * 0.72));
+          nextCanvas.height = Math.max(240, Math.round(currentCanvas.height * 0.72));
+          const nextCtx = nextCanvas.getContext('2d');
+          if (!nextCtx) break;
+          nextCtx.drawImage(currentCanvas, 0, 0, nextCanvas.width, nextCanvas.height);
+          dataUrl = nextCanvas.toDataURL('image/jpeg', 0.74);
+          currentCanvas = nextCanvas;
+          resizePass++;
+        }
+
+        return dataUrl;
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+
+    // =========================================================
+    // LOCAL FALLBACK & LIVE FIREBASE CLOUD SYNC
+    // =========================================================
+    function loadLocalState() {
+      const savedPhotos = safeStorageGet(LOCAL_PHOTOS_KEY);
+      if (Array.isArray(savedPhotos)) {
+        photos = savedPhotos
+          .filter((item) => item && typeof item.title === 'string' && validateImageUrl(item.imageUrl || ''))
+          .map((item) => ({
+            id: sanitizeText(String(item.id || generateId()), 64),
+            title: sanitizeText(item.title, 80),
+            year: sanitizeText(item.year || '', 4),
+            location: sanitizeText(item.location || '', 80),
+            note: sanitizeText(item.note || '', 400),
+            imageUrl: validateImageUrl(item.imageUrl),
+            createdAt: typeof item.createdAt === 'number' ? item.createdAt : 0,
+          }))
+          .sort((a, b) => b.createdAt - a.createdAt);
+      }
+
+      const savedOwner = safeStorageGet(LOCAL_OWNER_KEY);
+      if (savedOwner && savedOwner.salt && savedOwner.hash) {
+        ownerCredential = savedOwner;
+      }
+
+      const savedSocial = safeStorageGet(LOCAL_SOCIAL_KEY);
+      if (savedSocial && typeof savedSocial.instagramHandle === 'string') {
+        instagramHandle = sanitizeInstagramHandle(savedSocial.instagramHandle) || '';
+      } else {
+        instagramHandle = sanitizeInstagramHandle(DEFAULT_INSTAGRAM_HANDLE) || '';
+      }
+    }
+
+    async function initCloudSync() {
+      if (
+        !FIREBASE_CONFIG ||
+        typeof FIREBASE_CONFIG !== 'object' ||
+        !FIREBASE_CONFIG.apiKey ||
+        !FIREBASE_CONFIG.projectId
+      ) {
+        cloudEnabled = false;
+        isCloudLoading = false;
+        renderGallery();
+        return;
+      }
+
+      isCloudLoading = true;
+      renderGallery();
+
+      try {
+        const [appMod, authMod, firestoreMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
+        ]);
+
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        auth = authMod.getAuth(app);
+        db = firestoreMod.getFirestore(app);
+        authApi = authMod;
+        fsApi = firestoreMod;
+        cloudEnabled = true;
+
+        // Track authenticated Owner state from Firebase Auth
+        unsubscribeAuth = authApi.onAuthStateChanged(auth, (user) => {
+          ownerUser = user && !user.isAnonymous ? user : null;
+          isOwner = Boolean(ownerUser);
+          if (isOwner) {
+            resetInactivityTimer();
+          } else if (inactivityTimerId) {
+            clearTimeout(inactivityTimerId);
+          }
+          updateOwnerUI();
+        });
+
+        // Real-time subscription to public Instagram handle config
+        const socialRef = fsApi.doc(db, 'site_config', 'social');
+        unsubscribeSocial = fsApi.onSnapshot(
+          socialRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              instagramHandle = sanitizeInstagramHandle(data?.instagramHandle || '') || '';
+            } else {
+              instagramHandle = sanitizeInstagramHandle(DEFAULT_INSTAGRAM_HANDLE) || '';
+            }
+            updateInstagramUI();
+          },
+          (err) => {
+            console.warn('Social settings sync notice:', err.code || err.message);
+          }
+        );
+
+        // Real-time subscription to public car photos collection
+        const photosCol = fsApi.collection(db, 'photos');
+        unsubscribePhotos = fsApi.onSnapshot(
+          photosCol,
+          (snapshot) => {
+            const loaded = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              const validSrc = validateImageUrl(data?.imageUrl || '');
+              if (validSrc && typeof data?.title === 'string') {
+                loaded.push({
+                  id: docSnap.id,
+                  title: sanitizeText(data.title, 80),
+                  year: sanitizeText(data.year || '', 4),
+                  location: sanitizeText(data.location || '', 80),
+                  note: sanitizeText(data.note || '', 400),
+                  imageUrl: validSrc,
+                  createdAt: typeof data.createdAt === 'number' ? data.createdAt : 0,
+                });
+              }
+            });
+            loaded.sort((a, b) => b.createdAt - a.createdAt);
+            photos = loaded;
+            isCloudLoading = false;
+            renderGallery();
+            handleHashRoute(true);
+          },
+          (err) => {
+            console.warn('Collection sync error:', err.code || err.message);
+            isCloudLoading = false;
+            renderGallery();
+          }
+        );
+      } catch (err) {
+        console.warn('Firebase could not initialize; falling back to local mode.', err.message || err);
+        cloudEnabled = false;
+        isCloudLoading = false;
+        renderGallery();
+      }
+    }
+
+    // =========================================================
+    // THEME, TOAST & NAVIGATION
+    // =========================================================
+    function applyTheme(dark, persist = false) {
+      isDarkTheme = Boolean(dark);
+      document.documentElement.classList.toggle('dark', isDarkTheme);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDarkTheme ? '#000000' : '#ffffff');
+      }
+      if (persist) {
+        safeStorageSet(LOCAL_THEME_KEY, isDarkTheme ? 'dark' : 'light');
+      }
+    }
+
+    function initSystemTheme() {
+      const saved = safeStorageGet(LOCAL_THEME_KEY);
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved === 'dark', false);
+        return;
+      }
+      const prefersDark =
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark, false);
+    }
+
+    function toggleTheme() {
+      applyTheme(!isDarkTheme, true);
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimerId) clearTimeout(toastTimerId);
+      toastTimerId = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function setView(viewName, updateHash = true) {
+      currentView = viewName === 'collection' ? 'collection' : 'welcome';
+
+      if (currentView === 'collection') {
+        welcomeView.classList.add('hidden');
+        collectionView.classList.remove('hidden');
+        backToWelcomeBtn.classList.remove('hidden');
+        backToWelcomeBtn.classList.add('inline-flex');
+        exploreCollectionToggle.setAttribute('aria-checked', 'true');
+        exploreToggleThumb.classList.remove('translate-x-0');
+        exploreToggleThumb.classList.add('translate-x-6');
+        if (updateHash && !window.location.hash.startsWith('#photo=')) {
+          safeReplaceHash('#collection');
+        }
+        renderGallery();
+      } else {
+        collectionView.classList.add('hidden');
+        welcomeView.classList.remove('hidden');
+        backToWelcomeBtn.classList.add('hidden');
+        backToWelcomeBtn.classList.remove('inline-flex');
+        exploreCollectionToggle.setAttribute('aria-checked', 'false');
+        exploreToggleThumb.classList.remove('translate-x-6');
+        exploreToggleThumb.classList.add('translate-x-0');
+        if (updateHash && window.location.hash) {
+          safeReplaceHash('');
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHashRoute(openPhotoIfFound) {
+      const hash = window.location.hash || '';
+      if (hash === '#collection') {
+        setView('collection', false);
+      } else if (hash.startsWith('#photo=')) {
+        const targetId = decodeURIComponent(hash.slice(7));
+        setView('collection', false);
+        if (openPhotoIfFound && targetId) {
+          const match = photos.find((p) => p.id === targetId);
+          if (match) openLightbox(match.id, false);
+        }
+      }
+    }
+
+    // =========================================================
+    // INSTAGRAM HEADER UI & MANAGEMENT
+    // =========================================================
+    function updateInstagramUI() {
+      if (instagramHandle) {
+        headerInstagramLink.href = `https://www.instagram.com/${encodeURIComponent(instagramHandle)}/`;
+        headerInstagramLink.target = '_blank';
+        headerInstagramLink.rel = 'noopener noreferrer';
+        headerInstagramLink.setAttribute('aria-label', `Instagram @${instagramHandle}`);
+        headerInstagramLink.title = `@${instagramHandle}`;
+        headerInstagramText.textContent = `@${instagramHandle}`;
+        headerInstagramText.className = 'hidden md:inline text-[11px] tracking-wide text-black dark:text-white';
+        instagramStatusBadge.textContent = 'Live';
+      } else {
+        headerInstagramLink.href = '#instagram';
+        headerInstagramLink.removeAttribute('target');
+        headerInstagramLink.removeAttribute('rel');
+        headerInstagramLink.setAttribute('aria-label', 'Instagram (coming soon)');
+        headerInstagramLink.title = 'Instagram — Coming soon';
+        headerInstagramText.textContent = 'Instagram';
+        headerInstagramText.className = 'hidden md:inline text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400';
+        instagramStatusBadge.textContent = 'Paused';
+      }
+    }
+
+    async function handleSaveInstagram(e) {
+      e.preventDefault();
+      if (!isOwner) return;
+      instagramErrorMsg.classList.add('hidden');
+
+      const rawValue = ownerInstagramInput.value.trim();
+      const cleaned = sanitizeInstagramHandle(rawValue);
+
+      if (rawValue && cleaned === null) {
+        instagramErrorMsg.textContent = 'Enter a valid Instagram username (letters, numbers, dots, or underscores).';
+        instagramErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      const nextHandle = cleaned || '';
+      try {
+        if (cloudEnabled && db && fsApi) {
+          const socialRef = fsApi.doc(db, 'site_config', 'social');
+          await fsApi.setDoc(socialRef, {
+            instagramHandle: nextHandle,
+            updatedAt: Date.now(),
+          });
+        } else {
+          safeStorageSet(LOCAL_SOCIAL_KEY, { instagramHandle: nextHandle, updatedAt: Date.now() });
+        }
+        instagramHandle = nextHandle;
+        ownerInstagramInput.value = nextHandle;
+        updateInstagramUI();
+        showToast(nextHandle ? `Instagram @${nextHandle} linked` : 'Instagram link paused');
+      } catch (err) {
+        instagramErrorMsg.textContent =
+          err && err.code === 'permission-denied'
+            ? 'Permission denied. Make sure your Owner UID is set in Firestore Rules.'
+            : 'Could not save Instagram handle. Please try again.';
+        instagramErrorMsg.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================
+    // POLAROID GALLERY RENDERING (SAFE DOM APIs ONLY)
+    // =========================================================
+    function renderGallery() {
+      galleryGrid.textContent = '';
+
+      if (isCloudLoading) {
+        galleryLoading.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        return;
+      }
+
+      galleryLoading.classList.add('hidden');
+
+      if (!photos.length) {
+        emptyState.classList.remove('hidden');
+        emptyStateSubtitle.textContent = isOwner
+          ? 'Post your first car photo to start your Polaroid collection.'
+          : 'Check back soon for new photos.';
+        emptyStatePostBtn.classList.toggle('hidden', !isOwner);
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      const fragment = document.createDocumentFragment();
+      for (const photo of photos) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-label', `View ${photo.title}`);
+        card.className =
+          'group text-left bg-white text-black p-3.5 sm:p-4 pb-10 sm:pb-12 border border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white';
+
+        const frame = document.createElement('div');
+        frame.className = 'w-full aspect-[4/3] bg-neutral-100 overflow-hidden flex items-center justify-center';
+
+        const img = document.createElement('img');
+        img.src = photo.imageUrl;
+        img.alt = photo.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.draggable = false;
+        img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]';
+        img.addEventListener('error', () => {
+          img.classList.add('hidden');
+          const fallback = document.createElement('span');
+          fallback.textContent = 'Image unavailable';
+          fallback.className = 'text-xs uppercase tracking-widest text-neutral-400';
+          frame.appendChild(fallback);
+        });
+
+        const captionArea = document.createElement('div');
+        captionArea.className = 'pt-5 sm:pt-6 px-2 text-center';
+
+        const titleEl = document.createElement('p');
+        titleEl.textContent = photo.title;
+        titleEl.className = 'text-sm sm:text-base font-medium tracking-wide text-black text-center truncate';
+
+        frame.appendChild(img);
+        captionArea.appendChild(titleEl);
+        card.appendChild(frame);
+        card.appendChild(captionArea);
+
+        card.addEventListener('click', () => openLightbox(photo.id, true));
+        fragment.appendChild(card);
+      }
+
+      galleryGrid.appendChild(fragment);
+    }
+
+    // =========================================================
+    // OWNER AUTHENTICATION, LOCKOUT & INACTIVITY AUTO-LOCK
+    // =========================================================
+    function updateOwnerUI() {
+      if (isOwner) {
+        lockIconClosed.classList.add('hidden');
+        lockIconOpen.classList.remove('hidden');
+        ownerStatusLabel.textContent = 'Unlocked';
+        openPostModalBtn.classList.remove('hidden');
+        openPostModalBtn.classList.add('inline-flex');
+        footerOwnerBtn.textContent = 'Owner Settings';
+        lightboxOwnerActions.classList.remove('hidden');
+        lightboxOwnerActions.classList.add('flex');
+      } else {
+        lockIconClosed.classList.remove('hidden');
+        lockIconOpen.classList.add('hidden');
+        ownerStatusLabel.textContent = 'Owner';
+        openPostModalBtn.classList.add('hidden');
+        openPostModalBtn.classList.remove('inline-flex');
+        footerOwnerBtn.textContent = 'Owner Access';
+        lightboxOwnerActions.classList.add('hidden');
+        lightboxOwnerActions.classList.remove('flex');
+      }
+      renderGallery();
+    }
+
+    function resetInactivityTimer() {
+      if (inactivityTimerId) clearTimeout(inactivityTimerId);
+      if (!isOwner) return;
+      inactivityTimerId = setTimeout(async () => {
+        if (!isOwner) return;
+        if (cloudEnabled && auth && authApi) {
+          try {
+            await authApi.signOut(auth);
+          } catch {
+            // Fall through to local state lock
+          }
+        }
+        isOwner = false;
+        ownerUser = null;
+        closePostModal();
+        closeOwnerModal();
+        updateOwnerUI();
+        showToast('Owner mode auto-locked due to inactivity');
+      }, SESSION_TIMEOUT_MS);
+    }
+
+    function clearOwnerModalInputs() {
+      firebaseEmailInput.value = '';
+      firebasePasswordInput.value = '';
+      setupPasscodeInput.value = '';
+      setupConfirmInput.value = '';
+      ownerPasscodeInput.value = '';
+      currentPasscodeInput.value = '';
+      newPasscodeInput.value = '';
+      confirmNewPasscodeInput.value = '';
+      setupStrengthBar.style.width = '0%';
+      setupStrengthText.textContent = 'Use at least 8 characters with letters and numbers.';
+      firebaseErrorMsg.classList.add('hidden');
+      setupErrorMsg.classList.add('hidden');
+      ownerErrorMsg.classList.add('hidden');
+      instagramErrorMsg.classList.add('hidden');
+      changePasscodeErrorMsg.classList.add('hidden');
+    }
+
+    function updateLockoutUI() {
+      const remainingMs = lockoutUntil - Date.now();
+      const lockoutEl = cloudEnabled ? firebaseLockoutMsg : ownerLockoutMsg;
+      const submitBtn = cloudEnabled ? firebaseLoginSubmitBtn : ownerLoginSubmitBtn;
+
+      if (remainingMs > 0) {
+        const secs = Math.ceil(remainingMs / 1000);
+        lockoutEl.textContent = `Too many failed attempts. Try again in ${secs}s.`;
+        lockoutEl.classList.remove('hidden');
+        submitBtn.disabled = true;
+        if (cloudEnabled) {
+          firebaseEmailInput.disabled = true;
+          firebasePasswordInput.disabled = true;
+        } else {
+          ownerPasscodeInput.disabled = true;
+        }
+      } else {
+        firebaseLockoutMsg.classList.add('hidden');
+        ownerLockoutMsg.classList.add('hidden');
+        firebaseLoginSubmitBtn.disabled = false;
+        ownerLoginSubmitBtn.disabled = false;
+        firebaseEmailInput.disabled = false;
+        firebasePasswordInput.disabled = false;
+        ownerPasscodeInput.disabled = false;
+        if (lockoutTimerId) {
+          clearInterval(lockoutTimerId);
+          lockoutTimerId = null;
+        }
+      }
+    }
+
+    function registerFailedAuthAttempt(errorEl, message) {
+      failedAttempts++;
+      if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+        const cooldownSec = 30 * Math.pow(2, Math.min(lockoutCount, 4));
+        lockoutCount++;
+        failedAttempts = 0;
+        lockoutUntil = Date.now() + cooldownSec * 1000;
+        updateLockoutUI();
+        if (!lockoutTimerId) {
+          lockoutTimerId = setInterval(updateLockoutUI, 500);
+        }
+      } else {
+        const left = MAX_FAILED_ATTEMPTS - failedAttempts;
+        errorEl.textContent = `${message} (${left} attempt${left === 1 ? '' : 's'} left before cooldown)`;
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function openOwnerModal() {
+      clearOwnerModalInputs();
+      firebaseLoginForm.classList.add('hidden');
+      ownerSetupForm.classList.add('hidden');
+      ownerLoginForm.classList.add('hidden');
+      ownerManageSection.classList.add('hidden');
+
+      ownerModeBadge.textContent = cloudEnabled ? 'Live Cloud Security' : 'Local Preview Mode';
+
+      if (isOwner) {
+        ownerModalTitle.textContent = 'Owner Settings';
+        ownerInstagramInput.value = instagramHandle;
+        ownerAccountEmail.textContent =
+          cloudEnabled && ownerUser && ownerUser.email
+            ? `${ownerUser.email} • Auto-locks in 15 min`
+            : 'Auto-locks after 15 min of inactivity.';
+        ownerManageSection.classList.remove('hidden');
+      } else if (cloudEnabled) {
+        ownerModalTitle.textContent = 'Owner Sign In';
+        firebaseLoginForm.classList.remove('hidden');
+        updateLockoutUI();
+        if (lockoutUntil > Date.now() && !lockoutTimerId) {
+          lockoutTimerId = setInterval(updateLockoutUI, 500);
+        }
+      } else if (!ownerCredential) {
+        ownerModalTitle.textContent = 'Setup Local Passcode';
+        ownerSetupForm.classList.remove('hidden');
+      } else {
+        ownerModalTitle.textContent = 'Owner Access';
+        ownerLoginForm.classList.remove('hidden');
+        updateLockoutUI();
+        if (lockoutUntil > Date.now() && !lockoutTimerId) {
+          lockoutTimerId = setInterval(updateLockoutUI, 500);
+        }
+      }
+
+      ownerModal.classList.remove('hidden');
+      ownerModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      setTimeout(() => {
+        if (isOwner || lockoutUntil > Date.now()) return;
+        if (cloudEnabled) firebaseEmailInput.focus();
+        else if (!ownerCredential) setupPasscodeInput.focus();
+        else ownerPasscodeInput.focus();
+      }, 60);
+    }
+
+    function closeOwnerModal() {
+      ownerModal.classList.add('hidden');
+      ownerModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      clearOwnerModalInputs();
+      if (lockoutTimerId) {
+        clearInterval(lockoutTimerId);
+        lockoutTimerId = null;
+      }
+    }
+
+    // Production Cloud Sign-In (Firebase Email & Password)
+    async function handleFirebaseLogin(e) {
+      e.preventDefault();
+      if (!cloudEnabled || !auth || !authApi) return;
+      firebaseErrorMsg.classList.add('hidden');
+
+      if (Date.now() < lockoutUntil) {
+        updateLockoutUI();
+        return;
+      }
+
+      const email = sanitizeText(firebaseEmailInput.value, 254);
+      const password = firebasePasswordInput.value;
+      if (!email || !password) return;
+
+      firebaseLoginSubmitBtn.disabled = true;
+      try {
+        await authApi.signInWithEmailAndPassword(auth, email, password);
+        failedAttempts = 0;
+        lockoutCount = 0;
+        lockoutUntil = 0;
+        closeOwnerModal();
+        showToast('Signed in as Owner');
+      } catch (err) {
+        firebasePasswordInput.value = '';
+        if (err && err.code === 'auth/too-many-requests') {
+          firebaseErrorMsg.textContent = 'Account temporarily locked due to too many attempts. Try again later.';
+          firebaseErrorMsg.classList.remove('hidden');
+        } else {
+          registerFailedAuthAttempt(firebaseErrorMsg, 'Invalid email or password.');
+        }
+        if (Date.now() >= lockoutUntil) {
+          firebaseLoginSubmitBtn.disabled = false;
+        }
+      }
+    }
+
+    // Local Preview Mode Setup & Login
+    async function handleOwnerSetup(e) {
+      e.preventDefault();
+      setupErrorMsg.classList.add('hidden');
+
+      const passcode = setupPasscodeInput.value;
+      const confirmPasscode = setupConfirmInput.value;
+
+      const validationErr = validatePasswordStrength(passcode);
+      if (validationErr) {
+        setupErrorMsg.textContent = validationErr;
+        setupErrorMsg.classList.remove('hidden');
+        return;
+      }
+      if (passcode !== confirmPasscode) {
+        setupErrorMsg.textContent = 'Passcodes do not match.';
+        setupErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const cred = await createPasscodeCredential(passcode);
+        safeStorageSet(LOCAL_OWNER_KEY, cred);
+        ownerCredential = cred;
+        isOwner = true;
+        failedAttempts = 0;
+        lockoutCount = 0;
+        lockoutUntil = 0;
+        updateOwnerUI();
+        resetInactivityTimer();
+        closeOwnerModal();
+        showToast('Owner passcode set & unlocked');
+      } catch (err) {
+        setupErrorMsg.textContent = err.message || 'Could not save passcode.';
+        setupErrorMsg.classList.remove('hidden');
+      }
+    }
+
+    async function handleOwnerLogin(e) {
+      e.preventDefault();
+      ownerErrorMsg.classList.add('hidden');
+
+      if (Date.now() < lockoutUntil) {
+        updateLockoutUI();
+        return;
+      }
+
+      const candidate = ownerPasscodeInput.value;
+      if (!candidate) return;
+
+      ownerLoginSubmitBtn.disabled = true;
+      try {
+        const ok = await verifyPasscode(candidate, ownerCredential);
+        if (ok) {
+          isOwner = true;
+          failedAttempts = 0;
+          lockoutCount = 0;
+          lockoutUntil = 0;
+          updateOwnerUI();
+          resetInactivityTimer();
+          closeOwnerModal();
+          showToast('Owner mode unlocked');
+        } else {
+          ownerPasscodeInput.value = '';
+          registerFailedAuthAttempt(ownerErrorMsg, 'Incorrect passcode.');
+          if (Date.now() >= lockoutUntil) {
+            ownerLoginSubmitBtn.disabled = false;
+          }
+        }
+      } catch (err) {
+        ownerErrorMsg.textContent = err.message || 'Verification failed.';
+        ownerErrorMsg.classList.remove('hidden');
+        ownerLoginSubmitBtn.disabled = false;
+      }
+    }
+
+    async function handleChangePasscode(e) {
+      e.preventDefault();
+      if (!isOwner) return;
+      changePasscodeErrorMsg.classList.add('hidden');
+
+      const currentVal = currentPasscodeInput.value;
+      const newVal = newPasscodeInput.value;
+      const confirmVal = confirmNewPasscodeInput.value;
+
+      const validationErr = validatePasswordStrength(newVal);
+      if (validationErr) {
+        changePasscodeErrorMsg.textContent = validationErr;
+        changePasscodeErrorMsg.classList.remove('hidden');
+        return;
+      }
+      if (newVal !== confirmVal) {
+        changePasscodeErrorMsg.textContent = 'New passwords do not match.';
+        changePasscodeErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        if (cloudEnabled && auth && authApi && ownerUser && ownerUser.email) {
+          const credential = authApi.EmailAuthProvider.credential(ownerUser.email, currentVal);
+          await authApi.reauthenticateWithCredential(ownerUser, credential);
+          await authApi.updatePassword(ownerUser, newVal);
+        } else {
+          const verified = await verifyPasscode(currentVal, ownerCredential);
+          if (!verified) {
+            changePasscodeErrorMsg.textContent = 'Current password is incorrect.';
+            changePasscodeErrorMsg.classList.remove('hidden');
+            return;
+          }
+          const cred = await createPasscodeCredential(newVal);
+          safeStorageSet(LOCAL_OWNER_KEY, cred);
+          ownerCredential = cred;
+        }
+
+        currentPasscodeInput.value = '';
+        newPasscodeInput.value = '';
+        confirmNewPasscodeInput.value = '';
+        showToast('Owner password updated');
+      } catch (err) {
+        changePasscodeErrorMsg.textContent =
+          err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential')
+            ? 'Current password is incorrect.'
+            : 'Could not update password. Try signing in again first.';
+        changePasscodeErrorMsg.classList.remove('hidden');
+      }
+    }
+
+    async function handleOwnerLogout() {
+      if (cloudEnabled && auth && authApi) {
+        try {
+          await authApi.signOut(auth);
+        } catch {
+          // Proceed with local cleanup
+        }
+      }
+      isOwner = false;
+      ownerUser = null;
+      if (inactivityTimerId) clearTimeout(inactivityTimerId);
+      closeOwnerModal();
+      closePostModal();
+      updateOwnerUI();
+      showToast('Signed out & locked');
+    }
+
+    // =========================================================
+    // POST PHOTO MODAL & SUBMISSION (OWNER ONLY)
+    // =========================================================
+    function setUploadMode(mode) {
+      uploadMode = mode === 'url' ? 'url' : 'file';
+      if (uploadMode === 'file') {
+        uploadInputSection.classList.remove('hidden');
+        urlInputSection.classList.add('hidden');
+        tabUploadBtn.className =
+          'py-2 text-xs font-medium uppercase tracking-wider rounded-lg bg-white dark:bg-black text-black dark:text-white shadow-sm transition-all';
+        tabUrlBtn.className =
+          'py-2 text-xs font-medium uppercase tracking-wider rounded-lg text-neutral-500 hover:text-black dark:hover:text-white transition-all';
+      } else {
+        uploadInputSection.classList.add('hidden');
+        urlInputSection.classList.remove('hidden');
+        tabUrlBtn.className =
+          'py-2 text-xs font-medium uppercase tracking-wider rounded-lg bg-white dark:bg-black text-black dark:text-white shadow-sm transition-all';
+        tabUploadBtn.className =
+          'py-2 text-xs font-medium uppercase tracking-wider rounded-lg text-neutral-500 hover:text-black dark:hover:text-white transition-all';
+      }
+      formErrorMsg.classList.add('hidden');
+    }
+
+    function resetPostForm() {
+      postPhotoForm.reset();
+      processedDataUrl = '';
+      filePreviewImg.src = '';
+      filePreviewImg.classList.add('hidden');
+      uploadPlaceholder.classList.remove('hidden');
+      formErrorMsg.classList.add('hidden');
+      postSubmitBtn.disabled = false;
+      setUploadMode('file');
+    }
+
+    function openPostModal() {
+      if (!isOwner) {
+        openOwnerModal();
+        return;
+      }
+      resetPostForm();
+      postModal.classList.remove('hidden');
+      postModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      setTimeout(() => carTitleInput.focus(), 60);
+    }
+
+    function closePostModal() {
+      postModal.classList.add('hidden');
+      postModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      resetPostForm();
+    }
+
+    async function handleSelectedFile(file) {
+      formErrorMsg.classList.add('hidden');
+      if (!file) return;
+      try {
+        postSubmitBtn.disabled = true;
+        const dataUrl = await processUploadedImage(file);
+        processedDataUrl = dataUrl;
+        filePreviewImg.src = dataUrl;
+        filePreviewImg.classList.remove('hidden');
+        uploadPlaceholder.classList.add('hidden');
+      } catch (err) {
+        processedDataUrl = '';
+        filePreviewImg.src = '';
+        filePreviewImg.classList.add('hidden');
+        uploadPlaceholder.classList.remove('hidden');
+        formErrorMsg.textContent = err.message || 'Could not process image.';
+        formErrorMsg.classList.remove('hidden');
+      } finally {
+        postSubmitBtn.disabled = false;
+      }
+    }
+
+    async function handlePostSubmit(e) {
+      e.preventDefault();
+      if (!isOwner) {
+        closePostModal();
+        return;
+      }
+      formErrorMsg.classList.add('hidden');
+
+      const title = sanitizeText(carTitleInput.value, 80);
+      const year = sanitizeText(carYearInput.value, 4).replace(/[^0-9]/g, '');
+      const location = sanitizeText(carLocationInput.value, 80);
+      const note = sanitizeText(carNoteInput.value, 400);
+
+      if (!title) {
+        formErrorMsg.textContent = 'Please enter the name of the car.';
+        formErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      let finalImageUrl = null;
+      if (uploadMode === 'file') {
+        finalImageUrl = validateImageUrl(processedDataUrl);
+        if (!finalImageUrl) {
+          formErrorMsg.textContent = 'Please upload a valid car photo first.';
+          formErrorMsg.classList.remove('hidden');
+          return;
+        }
+      } else {
+        finalImageUrl = validateImageUrl(photoUrlInput.value);
+        if (!finalImageUrl) {
+          formErrorMsg.textContent = 'Please enter a valid public HTTPS image URL.';
+          formErrorMsg.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const newPhoto = {
+        id: generateId(),
+        title,
+        year,
+        location,
+        note,
+        imageUrl: finalImageUrl,
+        createdAt: Date.now(),
+      };
+
+      postSubmitBtn.disabled = true;
+      try {
+        if (cloudEnabled && db && fsApi) {
+          const photoRef = fsApi.doc(db, 'photos', newPhoto.id);
+          await fsApi.setDoc(photoRef, newPhoto);
+        } else {
+          photos = [newPhoto, ...photos];
+          safeStorageSet(LOCAL_PHOTOS_KEY, photos);
+          renderGallery();
+        }
+        closePostModal();
+        setView('collection');
+        showToast(`Posted ${title}`);
+      } catch (err) {
+        formErrorMsg.textContent =
+          err && err.code === 'permission-denied'
+            ? 'Permission denied. Make sure your Owner UID is added to Firestore Rules.'
+            : 'Could not publish photo. Try a smaller image or check your connection.';
+        formErrorMsg.classList.remove('hidden');
+        postSubmitBtn.disabled = false;
+      }
+    }
+
+    // =========================================================
+    // LIGHTBOX & DELETION
+    // =========================================================
+    function openLightbox(photoId, updateHash = true) {
+      const photo = photos.find((p) => p.id === photoId);
+      if (!photo) return;
+
+      activePhotoId = photo.id;
+      lightboxImg.src = photo.imageUrl;
+      lightboxImg.alt = photo.title;
+      lightboxTitle.textContent = photo.title;
+
+      const metaParts = [];
+      if (photo.year) metaParts.push(photo.year);
+      if (photo.location) metaParts.push(photo.location);
+      lightboxMetaTop.textContent = metaParts.join(' • ');
+      lightboxMetaTop.parentElement.classList.toggle('hidden', metaParts.length === 0);
+
+      lightboxNote.textContent = photo.note || '';
+      lightboxNote.classList.toggle('hidden', !photo.note);
+
+      deletePhotoBtn.classList.remove('hidden');
+      confirmDeleteBtn.classList.add('hidden');
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      if (updateHash) {
+        safeReplaceHash(`#photo=${encodeURIComponent(photo.id)}`);
+      }
+    }
+
+    function closeLightbox() {
+      activePhotoId = null;
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      lightboxImg.src = '';
+      deletePhotoBtn.classList.remove('hidden');
+      confirmDeleteBtn.classList.add('hidden');
+
+      if (window.location.hash.startsWith('#photo=')) {
+        safeReplaceHash('#collection');
+      }
+    }
+
+    async function handleSharePhoto() {
+      if (!activePhotoId) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}#photo=${encodeURIComponent(activePhotoId)}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('Photo link copied');
+        } else {
+          showToast('Copy the URL from your address bar');
+        }
+      } catch {
+        showToast('Copy the URL from your address bar');
+      }
+    }
+
+    async function deleteActivePhoto() {
+      if (!isOwner || !activePhotoId) return;
+      const targetId = activePhotoId;
+
+      try {
+        if (cloudEnabled && db && fsApi) {
+          const photoRef = fsApi.doc(db, 'photos', targetId);
+          await fsApi.deleteDoc(photoRef);
+        } else {
+          photos = photos.filter((p) => p.id !== targetId);
+          safeStorageSet(LOCAL_PHOTOS_KEY, photos);
+          renderGallery();
+        }
+        closeLightbox();
+        showToast('Photo deleted');
+      } catch (err) {
+        showToast(
+          err && err.code === 'permission-denied'
+            ? 'Permission denied by Firestore Rules'
+            : 'Could not delete photo'
+        );
+      }
+    }
+
+    // =========================================================
+    // EVENT BINDINGS & INITIALIZATION
+    // =========================================================
+    function bindEvents() {
+      brandHomeBtn.addEventListener('click', () => setView('welcome'));
+      backToWelcomeBtn.addEventListener('click', () => setView('welcome'));
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      headerInstagramLink.addEventListener('click', (e) => {
+        if (!instagramHandle) {
+          e.preventDefault();
+          showToast('Instagram coming soon');
+        }
+      });
+
+      exploreCollectionToggle.addEventListener('click', () => {
+        exploreCollectionToggle.setAttribute('aria-checked', 'true');
+        exploreToggleThumb.classList.remove('translate-x-0');
+        exploreToggleThumb.classList.add('translate-x-6');
+        setTimeout(() => setView('collection'), 180);
+      });
+
+      ownerAccessBtn.addEventListener('click', openOwnerModal);
+      footerOwnerBtn.addEventListener('click', openOwnerModal);
+      closeOwnerModalBtn.addEventListener('click', closeOwnerModal);
+      ownerModal.addEventListener('click', (e) => {
+        if (e.target === ownerModal) closeOwnerModal();
+      });
+
+      setupPasscodeInput.addEventListener('input', () => {
+        const val = setupPasscodeInput.value;
+        const score = evaluatePasscodeStrength(val);
+        const widths = ['0%', '25%', '50%', '75%', '100%'];
+        const labels = [
+          'Use at least 8 characters with letters and numbers.',
+          'Weak — add more characters and mix letters & numbers.',
+          'Fair — add numbers or make it longer.',
+          'Good — strong private passcode.',
+          'Excellent — very strong passcode.',
+        ];
+        setupStrengthBar.style.width = val ? widths[score] : '0%';
+        setupStrengthText.textContent = val ? labels[score] : labels[0];
+      });
+
+      firebaseLoginForm.addEventListener('submit', handleFirebaseLogin);
+      ownerSetupForm.addEventListener('submit', handleOwnerSetup);
+      ownerLoginForm.addEventListener('submit', handleOwnerLogin);
+      instagramSettingsForm.addEventListener('submit', handleSaveInstagram);
+      changePasscodeForm.addEventListener('submit', handleChangePasscode);
+      ownerLogoutBtn.addEventListener('click', handleOwnerLogout);
+
+      // Post Photo Modal
+      openPostModalBtn.addEventListener('click', openPostModal);
+      emptyStatePostBtn.addEventListener('click', openPostModal);
+      closePostModalBtn.addEventListener('click', closePostModal);
+      cancelPostBtn.addEventListener('click', closePostModal);
+      postModal.addEventListener('click', (e) => {
+        if (e.target === postModal) closePostModal();
+      });
+
+      tabUploadBtn.addEventListener('click', () => setUploadMode('file'));
+      tabUrlBtn.addEventListener('click', () => setUploadMode('url'));
+
+      photoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleSelectedFile(file);
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-black', 'dark:border-white');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-black', 'dark:border-white');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-black', 'dark:border-white');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleSelectedFile(file);
+      });
+
+      postPhotoForm.addEventListener('submit', handlePostSubmit);
+
+      // Lightbox Modal
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      sharePhotoBtn.addEventListener('click', handleSharePhoto);
+      deletePhotoBtn.addEventListener('click', () => {
+        deletePhotoBtn.classList.add('hidden');
+        confirmDeleteBtn.classList.remove('hidden');
+      });
+      confirmDeleteBtn.addEventListener('click', deleteActivePhoto);
+
+      // Global Escape key & inactivity tracker
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!lightboxModal.classList.contains('hidden')) closeLightbox();
+          if (!postModal.classList.contains('hidden')) closePostModal();
+          if (!ownerModal.classList.contains('hidden')) closeOwnerModal();
+        }
+        if (isOwner) resetInactivityTimer();
+      });
+
+      ['click', 'mousemove', 'touchstart'].forEach((evt) => {
+        document.addEventListener(
+          evt,
+          () => {
+            if (isOwner) resetInactivityTimer();
+          },
+          { passive: true }
+        );
+      });
+
+      window.addEventListener('hashchange', () => handleHashRoute(true));
+    }
+
+    function init() {
+      currentYearEl.textContent = new Date().getFullYear();
+      loadLocalState();
+      initSystemTheme();
+      updateOwnerUI();
+      updateInstagramUI();
+      setView('welcome', false);
+      bindEvents();
+      handleHashRoute(false);
+      initCloudSync();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
