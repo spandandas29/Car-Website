@@ -660,7 +660,8 @@
     const MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
     const MAX_IMAGE_DIM = 1400;
     const MAX_POST_PHOTOS = 8;
-    const MAX_TOTAL_POST_BYTES = 850000;
+    const MAX_TOTAL_POST_BYTES = 720000;
+    const MAX_SINGLE_PHOTO_BYTES = 520000;
 
     // Cloud SDK handles
     let cloudEnabled = false;
@@ -1012,22 +1013,22 @@
         let quality = 0.84;
         let dataUrl = canvas.toDataURL('image/jpeg', quality);
 
-        while (dataUrl.length > 680000 && quality > 0.45) {
-          quality -= 0.1;
+        while (dataUrl.length > MAX_SINGLE_PHOTO_BYTES && quality > 0.45) {
+          quality -= 0.08;
           dataUrl = canvas.toDataURL('image/jpeg', quality);
         }
 
         // Guarantee photo fits well inside Firestore's 1 MB free-tier document limit
         let resizePass = 0;
         let currentCanvas = canvas;
-        while (dataUrl.length > 750000 && resizePass < 5) {
+        while (dataUrl.length > MAX_SINGLE_PHOTO_BYTES && resizePass < 6) {
           const nextCanvas = document.createElement('canvas');
-          nextCanvas.width = Math.max(320, Math.round(currentCanvas.width * 0.72));
-          nextCanvas.height = Math.max(240, Math.round(currentCanvas.height * 0.72));
+          nextCanvas.width = Math.max(320, Math.round(currentCanvas.width * 0.78));
+          nextCanvas.height = Math.max(240, Math.round(currentCanvas.height * 0.78));
           const nextCtx = nextCanvas.getContext('2d');
           if (!nextCtx) break;
           nextCtx.drawImage(currentCanvas, 0, 0, nextCanvas.width, nextCanvas.height);
-          dataUrl = nextCanvas.toDataURL('image/jpeg', 0.74);
+          dataUrl = nextCanvas.toDataURL('image/jpeg', 0.72);
           currentCanvas = nextCanvas;
           resizePass++;
         }
@@ -1098,11 +1099,14 @@
 
       // Final safety pass in case total size is still slightly over budget
       let finalTotal = dataIndices.reduce((sum, idx) => sum + optimized[idx].length, 0);
-      if (finalTotal > availableBudget) {
-        const strictBudget = Math.floor((availableBudget * 0.9) / dataIndices.length);
+      let safetyRound = 0;
+      while (finalTotal > availableBudget && safetyRound < 3) {
+        const strictBudget = Math.floor((availableBudget * (0.85 - safetyRound * 0.1)) / dataIndices.length);
         for (const idx of dataIndices) {
           optimized[idx] = await fitDataUrlToBudget(optimized[idx], strictBudget);
         }
+        finalTotal = dataIndices.reduce((sum, idx) => sum + optimized[idx].length, 0);
+        safetyRound++;
       }
 
       return optimized;
@@ -2006,6 +2010,7 @@
 
       postSubmitBtn.disabled = true;
       postSubmitBtn.textContent = isEditing ? 'Saving...' : 'Publishing...';
+      let payloadKb = 0;
       try {
         const finalImages = await optimizeImagesForPost(pendingImages);
         // Store images once inside `images` (no duplicate `imageUrl` field)
@@ -2020,6 +2025,7 @@
           createdAt: existingPhoto ? existingPhoto.createdAt : Date.now(),
           updatedAt: Date.now(),
         };
+        payloadKb = Math.round(JSON.stringify(postPayload).length / 1024);
 
         const photoRef = fsApi.doc(db, 'photos', targetId);
         await fsApi.setDoc(photoRef, postPayload);
@@ -2034,12 +2040,15 @@
         );
       } catch (err) {
         console.error('Publish error:', err);
+        const errCode = err && err.code ? err.code : '';
+        const errDetail = errCode || (err && err.message ? err.message : 'unknown error');
+        const sizeTag = payloadKb ? ` • ${payloadKb} KB` : '';
         formErrorMsg.textContent =
-          err && err.code === 'permission-denied'
+          errCode === 'permission-denied'
             ? 'Permission denied by Firestore Rules. Verify your Google owner email is allowed.'
             : isEditing
-              ? 'Could not save changes. Try fewer or smaller images, or check your connection.'
-              : 'Could not publish post. Try fewer or smaller images, or check your connection.';
+              ? `Could not save changes (${errDetail}${sizeTag}).`
+              : `Could not publish post (${errDetail}${sizeTag}).`;
         formErrorMsg.classList.remove('hidden');
         postSubmitBtn.disabled = false;
         postSubmitBtn.textContent = isEditing
